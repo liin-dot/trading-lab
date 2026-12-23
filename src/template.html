@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>看盘练习室 · 数字货币现货研习课</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap topbar">
+  <div class="brand"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#124e47"/><path d="M12 13v17m8-22v18m8-14v18" stroke="#edecd6" stroke-width="1.5"/><path d="M12 18v7m8-13v9m8-6v11" stroke="#f4c283" stroke-width="5"/></svg>
+    <div>看盘练习室<small>数字货币现货 · 模拟研习</small></div></div>
+  <nav id="nav" aria-label="主菜单"></nav>
+  <div class="backup"><span id="storage"></span><button type="button" data-cmd="files">备份与导出</button></div>
+</div></header>
+<div id="warning" class="wrap error" hidden>浏览器存储不可用。关闭页面前请导出备份，下次手动载入。</div>
+<main id="main" class="wrap"></main>
+<noscript>请启用 JavaScript，或打开同目录下的课程讲义。</noscript>
+<footer class="wrap">本课程用于学习与纸面模拟。内置图为合成数据，无实时行情或下单功能。练习结果不代表真实表现。</footer>
+<dialog id="files"><div class="spread"><h2>我的学习资料</h2><button type="button" data-cmd="close">关闭</button></div>
+  <p>记录保留在当前浏览器的本地存储中。更换浏览器、移动文件或清除缓存前，请先导出 JSON 备份。你可以随时备份。</p>
+  <div class="row"><button type="button" data-cmd="backup" class="primary">导出 JSON 备份</button><button type="button" data-cmd="import">载入备份</button></div>
+  <p>学习报告包含作业、读图原判、复盘、日志与已保存手册。请自行检查内容后再分享。草稿日志未锁定前只写入备份。</p>
+  <button type="button" data-cmd="report">导出 Markdown 学习报告</button>
+  <input type="file" hidden id="file" accept=".json,application/json">
+</dialog>
+<dialog id="manualcopy"><div class="spread"><h2>复制内容</h2><button type="button" data-cmd="close">关闭</button></div>
+  <p>浏览器未允许自动复制。请选中下面文字并复制。</p><textarea id="copyarea" readonly rows="12"></textarea>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>/*SCRIPT*/</script>
+</body></html>

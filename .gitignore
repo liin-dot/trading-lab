@@ -1,0 +1,17 @@
+# Local learning notes and exported backups
+/learning/学习进度.md
+交易研习-*.json
+交易研习-*.md
+
+# Generated packages and test artifacts
+*.zip
+/tests/previews/
+node_modules/
+test-results/
+playwright-report/
+
+# Local configuration
+.env
+.env.*
+.DS_Store
+Thumbs.db
