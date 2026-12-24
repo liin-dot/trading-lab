@@ -1,0 +1,54 @@
+/* The chapter exercises fit inside the basic reader, including the compact phone layout. */
+.activity{padding:21px 23px 22px;background:#f8f8f3;border-radius:15px;border:1px solid #e1e5db;margin:26px 0 0;container-type:inline-size}
+.activity>.spread{font-size:16px;color:#135949;gap:6px 12px}
+.activity h3{font-size:18px;margin:16px 0 4px}
+.activity p{line-height:1.8;margin:6px 0 12px}
+.work-tabs{display:flex;gap:7px;margin:14px 0 0;flex-wrap:wrap}
+.work-tabs button{background:white;color:var(--pine);padding:5px 13px;min-height:36px;font-size:14px}
+.work-tabs [aria-pressed=true],.work-tabs [aria-pressed=true]:hover{background:var(--pine);color:white;border-color:var(--pine)}
+.activity-table{width:100%;border-spacing:0;font-size:14px;border:1px solid #d6e2da;border-radius:10px;background:white;overflow:hidden;font-variant-numeric:tabular-nums}
+.activity-table th,.activity-table td{text-align:center;padding:8px 6px}
+.activity-table thead th{color:#31574d;background:#e8f0e9;font-weight:600}
+.activity-table tbody th{font-weight:500;color:#34594e}
+.activity-table tr+tr>*{border-top:1px solid #e6eae3}
+.work-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px 15px;margin:16px 0}
+.work-field label{display:block;font-size:14px;font-weight:550}
+.work-field>div{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:6px}
+.work-field input,.work-field select{background:white;border:1px solid #bfd0c8;min-width:0;width:100%;border-radius:8px;margin:0;color:var(--ink);font-size:16px;padding:6px 9px;height:43px;line-height:1.4}
+.work-field [aria-invalid=true]{border-color:#ba664f}
+.work-field input:disabled{background:#edf1eb}
+.field-hint{display:block;font-size:13px;line-height:1.6;margin-top:4px}
+.verify-work{background:var(--foam);border-color:#9dbeb1;color:#105646}
+.verify-work[hidden]{display:none}
+.activity-result{border-top:1px solid #d9e4db;padding:14px 0 0;color:#155449}
+.activity-result p{margin:6px 0}
+.activity-result svg{max-width:360px}
+.activity .first-figure .value{stroke:#f8f8f3}
+.activity .first-figure .fall{fill:#fff}
+.decision{border-top:1px solid var(--line);padding-top:9px}
+.decision h4{font-size:16px;color:var(--ink);margin:8px 0 12px}
+.decision .observed{font-size:14px;color:#385c51;margin:0 0 9px;padding:7px 11px;border-radius:7px;background:var(--foam)}
+.decision button[aria-pressed=true]{background:#d6ebdf;color:var(--pine);border-color:#4e8a78}
+.decision button:disabled{cursor:default}
+.decision button:disabled:not([aria-pressed=true]){color:var(--muted);background:#f0f3ee}
+.decision .row{margin-bottom:14px}
+.activity :focus[tabindex="-1"]{outline:none}
+@media(max-width:590px){.activity{margin-inline:-4px;padding:15px 12px}.activity h3{font-size:16px}.activity p{font-size:14px}}
+@container(max-width:430px){
+  .work-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .work-field label{font-size:13px}
+  .work-field>div{gap:4px;font-size:12px}
+  .work-field input,.work-field select{padding:5px}
+  .work-tabs button{padding:6px 8px;font-size:13px;flex:auto}
+  .decision button{padding-inline:9px;font-size:13px}
+  .activity-table{font-size:12px}
+  .activity-table th,.activity-table td{padding:7px 3px}
+  .activity .verify-work{width:100%}
+}
+@container(max-width:280px){
+  .work-tabs{display:grid;grid-template-columns:1fr 1fr}
+  .work-fields{grid-template-columns:1fr}
+  .work-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .work-field .field-hint{grid-column:1/-1}
+  .activity-table{font-size:11px}
+}

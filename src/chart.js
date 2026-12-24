@@ -1,13 +1,17 @@
 function chart(){
   const i=s.caseId,d=drill(),done=d.revealed===4, area=sets[i][1];
   return `<div class="spread pagehead"><div><span class="eyebrow ink">模拟数据　/　UTC　/　无真实报价</span><h1>读图训练</h1></div>
-    ${button('返回课程','nav','course')}</div>
+    <div class="row">${dictionaryButton()}${backToLesson()}</div></div>
     <div class="cases">${[...labels].map((x,j)=>button(x+(s.drills[j]?.after?.trim()?' ✓':''),'case',j,i===j?'selected':'')).join('')}</div>
     <p class="tiny">A–L 随课练习　·　M–R 留到第 8 阶段首次盲练。已做 ${Object.values(s.drills).filter(x=>x.after.trim()).length} / 18 组。</p>
     <div class="grid"><section class="sheet plot"><div class="spread">
     <h2>片段 ${labels[i]}</h2><div class="row tight">${button('1H','period',1,four?'':'selected')}${button('4H','period',4,four?'selected':'')}</div></div>
     <p>${sets[i][2]}</p>
     <div class="readout" id="ohlc"></div>
+    <details class="how-to-read"><summary>第一次看这张图？用选中的一根试读</summary>
+      <p id="plain-bar"></p>
+      <div class="row tight">${button('开、高、低、收怎么来的？','peek',basicIndex('ohlc'))}${button('量柱怎么读？','peek',basicIndex('volume'))}</div>
+    </details>
     <div id="graph"></div>
     <label class="ranger"><span>检查单根柱</span><input type="range" min="0" value="0" id="bar"></label>
     <p class="tiny">红色实心为涨，绿色空心为跌。下方为模拟成交量。${area?`浅橙区域为 ${area[0]}～${area[1]}。`:''}从 00:00 UTC 开始，横轴为柱号。${four?'只合并完整的四小时。':'点击 K 线或拖动滑块查看四价。'}</p>
@@ -51,6 +55,8 @@ function draw(){
   svg+=`<path d="M5 ${base+9}H${right}M5 ${volBase}H${right}" stroke="#dfe7e3"/><text x="${right+5}" y="${volBase-9}">量</text></svg>`;
   box.innerHTML=svg;
   const a=r[bar],from=bar*(four?4:1);
+  const size=fmt(Math.abs(a.c-a.o)),change=a.c===a.o?'开盘和收盘相同':a.c>a.o?'收盘比开盘高 '+size+' 点':'收盘比开盘低 '+size+' 点';
+  byId('plain-bar').textContent=`从左往右数第 ${bar+1} 根，它表示 ${four?4:1} 小时。第一笔是 ${a.o}，最后一笔是 ${a.c}，${change}。最高到 ${a.h}，最低到 ${a.l}。粗方块上面伸出 ${fmt(a.h-Math.max(a.o,a.c))} 点，下面伸出 ${fmt(Math.min(a.o,a.c)-a.l)} 点。下方对应的量柱表示这段时间共成交 ${a.v} 个模拟单位。拖动图下的滑块，可以换一根读。`;
   byId('ohlc').innerHTML=`<b>#${bar+1}　${pad(from)}–${pad(from+(four?4:1))} 时</b><span>开 ${a.o}</span><span>高 ${a.h}</span><span>低 ${a.l}</span><span>收 ${a.c}</span><span>量 ${a.v}</span>`;
   byId('bar').max=r.length-1;byId('bar').value=bar;
   box.onclick=e=>{bar=Math.max(0,Math.min(r.length-1,Math.floor((e.clientX-box.getBoundingClientRect().left-8)/dx)));draw()};

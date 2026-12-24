@@ -4,6 +4,7 @@
 交易研习-*.md
 
 # Generated packages and test artifacts
+/market/
 *.zip
 /tests/previews/
 node_modules/

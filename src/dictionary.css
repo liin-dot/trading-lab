@@ -1,0 +1,58 @@
+/* Contextual explanations and the searchable, local dictionary */
+.first-read{background:#f1f7f3;border:1px solid #d9e7de;padding:17px 22px 15px;border-radius:14px;margin:17px 0}
+.first-read h3{margin:0 0 7px;color:#184b42;font-size:18px}
+.first-read p{font-size:16px;line-height:1.9;margin:0 0 9px}
+.first-read .spread{gap:8px}
+.peek-open{font-size:13px;color:var(--pine);padding:6px 11px;min-height:35px;background:#fff;border-color:#ccded4}
+.term-link{display:inline;font:inherit;color:#105e51;background:transparent;min-height:0;border:none;padding:0;border-radius:2px;text-decoration:underline dotted #488b7e;text-underline-offset:4px;vertical-align:baseline}
+.term-link:hover{color:#053c35;background:#e2eee7}
+.term-link:focus-visible{outline-offset:1px}
+.how-to-read{margin:10px 0 14px;padding:0;border:0}
+.how-to-read p{font-size:14px;margin:9px 0}
+.how-to-read button{padding:5px 9px;min-height:36px;font-size:13px;color:var(--pine)}
+body:has(#dictionary[open]){overflow:hidden}
+#dictionary{width:min(620px,94%);max-width:94%;padding:22px 24px 15px;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+#dictionary[open],#word-view:not([hidden]){display:flex;flex-direction:column;min-height:0}
+#dictionary>.spread{margin-bottom:15px}
+#words-title{font-size:21px}
+#dictionary>.spread button{min-height:37px;font-size:13px;padding:6px 10px}
+.word-find input{font-size:16px;border:1px solid #b8cfc3;border-radius:9px;width:100%;padding:9px 12px;background:#f7faf7}
+#word-choices:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;padding:0 0 13px}
+#word-choices button{font-size:13px;padding:6px 10px;min-height:34px;color:#14584f;background:#eef6f1;border:1px solid transparent}
+#word-choices button:hover{border-color:#87ab9d}
+#word-results,#peek-view{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b8cdc1 transparent;min-height:0;padding-right:10px;outline-offset:1px}
+#word-results{border-top:1px solid var(--line)}
+.definition{padding:13px 0 10px}
+.definition+.definition{border-top:1px solid var(--line)}
+.definition h3,#peek-view h3{font-size:18px;margin:0}
+.definition p,#peek-view>p{margin:6px 0 8px;font-size:15px;line-height:1.8}
+.definition .word-example{padding:11px 14px;border-radius:8px;background:#fbf5e9;color:#604928}
+.definition .link{padding:3px 0;min-height:31px;font-size:14px}
+#peek-view .first-demo{margin:14px 0 12px}
+#peek-view .first-point{margin-bottom:15px}
+#peek-view .row{margin:7px 0 5px}
+.shelf-basics{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0 0;font-size:14px}
+.shelf-basics .link{padding:5px 0;min-height:34px;font-weight:600;font-size:14px}
+.found-basic{border-radius:13px;background:#e6f1eb;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;margin:15px 0}
+.found-basic button{font-size:14px;min-height:36px;text-align:left;padding:6px 10px;color:var(--pine)}
+.found-basic strong{color:var(--pine);font-size:14px}
+@media(max-width:590px){
+  .first-read{padding:13px 14px;margin:12px 0}
+  .first-read h3{font-size:17px}
+  .first-read p{font-size:15px}
+  .peek-open{font-size:13px;padding:7px 9px;justify-content:start;text-align:left}
+  #dictionary{padding:16px 13px 13px;border-radius:14px}
+  #words-title{font-size:19px}
+  #word-results,#peek-view{padding-right:3px}
+  #peek-view .first-demo{margin-inline:0}
+  #peek-view .row{gap:6px}
+  #peek-view .row button{font-size:13px;padding-inline:10px}
+  #word-choices:not([hidden]){gap:5px}
+  #word-choices button{padding:6px 8px}
+  .shelf-basics{font-size:13px;gap:7px;align-items:start}
+  .shelf-basics .link{text-align:left;font-size:13px}
+  .shelf-basics .plain-dictionary{flex:none}
+  .found-basic{gap:6px;padding:10px}
+}
+@media(max-height:480px){#word-choices:not([hidden]){display:none}#dictionary{padding-block:10px}#dictionary>.spread{margin-bottom:7px}}
+@media print{.term-link{display:inline!important;color:inherit;text-decoration:none}.first-read{break-inside:avoid}}

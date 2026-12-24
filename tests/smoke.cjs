@@ -11,11 +11,15 @@ const file=pathToFileURL(path.join(__dirname,'../index.html')).href;
     p.setDefaultTimeout(3500);
     p.on('pageerror',err=>{errors.push(err);console.error(err)});
     p.on('dialog',async dialog=>dialog.accept());
-    const click=async(cmd,x)=>p.locator('[data-cmd="'+cmd+'"]'+(x==null?'':'[data-x="'+x+'"]')).first().click();
+    const click=async(cmd,x)=>p.locator('[data-cmd="'+cmd+'"]'+(x==null?'':'[data-x="'+x+'"]')+':visible').first().click();
     const input=(g,id)=>p.locator('[data-bind="'+g+'"][data-id="'+id+'"]');
     const capture=async name=>{if(process.argv[3])await p.screenshot({path:path.join(process.argv[3],name+'.png')})};
     const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
-    await p.goto(file);await p.waitForSelector('h1');await fits();await capture('course');
+    await p.goto(file);await p.waitForSelector('h1');await fits();await capture('first-visit');
+    assert.match(await p.locator('h1').innerText(),/突破已经发生/);
+    await click('nav','library');await fits();await capture('library');
+    assert.equal(await p.locator('.tile').count(),12);
+    await click('nav','course');await fits();await capture('course');
     assert.match(await p.title(),/看盘/);assert.equal(await p.locator('#warning').isVisible(),false);
     assert.match(await p.locator('.overview').innerText(),/自主进度/);
     await click('week',6);await click('tab',2);
@@ -78,7 +82,7 @@ const file=pathToFileURL(path.join(__dirname,'../index.html')).href;
     assert.match(exported,/第 9 阶段/);
     assert.doesNotMatch(exported,/本周|第 \d+ 周|周报/);
     await click('close');await click('nav','book');await input('book',0).fill('再改');
-    delete data.view;delete data.four; // Previous v1 format without the resume fields.
+    delete data.view;delete data.four;delete data.library; // Original v1 format without the library or resume fields.
     await click('files');await p.locator('#file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
     await p.waitForSelector('#side');await click('nav','book');assert.equal(await input('book',0).inputValue(),'草稿修订');
     await click('nav','course');for(let i=8;i<12;i++){
