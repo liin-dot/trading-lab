@@ -6,7 +6,10 @@ const data=['course','lessons','system','cases','references','topics-price','top
   'basics','basics-tools','basics-judgment','solutions','introductions','words','basic-activities'].map(n=>read(n+'.js')).join('\n');
 const labFiles=['labs','labs-indicators','labs-price','labs-volume','labs-review'];
 const examples=labFiles.map(n=>read(n+'.js')).join('\n');
-const app=['market','history','field-studies','field-answers','marking','diagnosis','field','comparison','seminar','workshop','app','chart','notebook','art',...labFiles,'library','basics-graphics','field-examples','start','dictionary','activities','step-examples','screen','navigation','actions'].map(n=>read(n+'.js')).join('\n');
+const jianghe=require('./tools/jianghe-sources.cjs');
+const app=jianghe.source+'\n'+['market','history','field-studies','field-answers','marking','diagnosis','field','comparison','seminar','workshop',
+  'jianghe-lessons','jianghe','jianghe-ui','jianghe-study','jianghe-actions',
+  'app','chart','notebook','art',...labFiles,'library','basics-graphics','field-examples','start','dictionary','activities','step-examples','screen','navigation','actions'].map(n=>read(n+'.js')).join('\n');
 const code="'use strict';\n"+data+'\n'+app;
 new vm.Script(code);
 const {stages,lessons,forward,sources,fields,sets,labels,practice,candles,groupFour,topics,levels,categories,allIds,catalog,relatedIds,searchIds}=
@@ -106,7 +109,7 @@ assert.equal(candles(10)[19].o,101.6);
 assert.equal(groupFour(candles(8))[3].c,104);
 assert(!code.includes('</script>'));
 const preview=vm.runInNewContext(code.slice(0,code.lastIndexOf('startReader();'))+
-  '\n;({stepExamples,firstExperiment,stepExample,screenData,screenTimes,walkthrough,starter,active:s,studyThemes,studyCases,caseObservation,caseSolution,casePrompt,caseDebriefs,studyResult,studyCounts,answerString,resultSentence,hTime,hDate,hm,marketData,foundationCases,foundationSeries,studyChart,studyDescription,casePanel,comparisonPanel,seminars,stratifiedStudy,seminarArithmetic,seminarSummary,seminarAnswer,layerDescription,spreadNote,seminarPct,weightingSource,firstConditions,emptyWorkshop,workshopSteps,workshopRules,workshopIntro,workshopSizing,workshopKey,workshopTasks,workshopLedger,workshopPage,observationAt,annotatedPapers})',{
+  '\n;({jhLessons,jhPractice,jhWalkNotes,jhCases,jhTests,jhStudyDefs,jhStats,jhDefault,stepExamples,firstExperiment,stepExample,screenData,screenTimes,walkthrough,starter,active:s,studyThemes,studyCases,caseObservation,caseSolution,casePrompt,caseDebriefs,studyResult,studyCounts,answerString,resultSentence,hTime,hDate,hm,marketData,foundationCases,foundationSeries,studyChart,studyDescription,casePanel,comparisonPanel,seminars,stratifiedStudy,seminarArithmetic,seminarSummary,seminarAnswer,layerDescription,spreadNote,seminarPct,weightingSource,firstConditions,emptyWorkshop,workshopSteps,workshopRules,workshopIntro,workshopSizing,workshopKey,workshopTasks,workshopLedger,workshopPage,observationAt,annotatedPapers})',{
     window:{addEventListener(){}},document:{addEventListener(){},getElementById(){return {}}}
   });
 assert.equal(Object.keys(preview.stepExamples).length,lessons.length);
@@ -134,7 +137,11 @@ for(const c of categories){
     assert(!/NaN|undefined|Infinity/.test(preview.casePanel()),'Broken case '+id);
   }
 }
-write('index.html',read('template.html').replace('/*STYLE*/',()=>['style','library','labs','start','dictionary','activities','screen','history','field'].map(name=>read(name+'.css')).join('\n')).replace('/*SCRIPT*/',()=>code));
+for(const [i,l] of preview.jhLessons.entries()){
+  assert(l.refs.length&&l.refs.every(k=>jianghe.docs[k])&&preview.jhPractice[i].answer&&preview.jhWalkNotes[i],l.title);
+}
+write('江河专项.md',require('./tools/print-jianghe.cjs')(preview,jianghe));
+write('index.html',read('template.html').replace('/*STYLE*/',()=>['style','library','labs','start','dictionary','activities','screen','history','field','jianghe'].map(name=>read(name+'.css')).join('\n')).replace('/*SCRIPT*/',()=>code));
 function printIntro(id){
   const {foundation,question,explanation}=firstRead[id],i=basicAt(foundation);
   return `**${question}**\n\n${explanation}\n\n[基础案例 · ${basics[i].title}](从零开始.md#start-${i+1}) · [查看演示](index.html#start/${i+1})\n\n`;

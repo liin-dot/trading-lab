@@ -82,6 +82,10 @@ function historyChart(spec){
   const plot=(vals,cls)=>'<path d="'+vals.map((v,i)=>!Number.isFinite(v)?'':(i&&Number.isFinite(vals[i-1])?'L':'M')+X(i)+' '+y(v)).join('')+'" class="'+cls+'"/>';
   const trace=closeOnly?plot(rows.map(r=>r[3]),'hc-price'):'';
   const stripes=levels.map((v,k)=>'<path d="M0 '+y(v[1])+'H900" class="hc-line hc-ref-'+k+'"/>').join('');
+  const points=(spec.swings||[]).filter(p=>p.index<N);
+  const zones=points.map(({index,low,high,tone})=>low===high?'':`<rect x="${X(index)}" width="${900-X(index)}" y="${y(high)}" height="${y(low)-y(high)}" class="jh-region ${tone}"/>`).join('');
+  const swingLine=points.length<2?'':`<polyline points="${points.map(p=>X(p.index)+','+y(p.price)).join(' ')}" class="jh-path"/>`;
+  const swingLabels=points.map(p=>`<span aria-label="${p.label} ${hm(p.price)}" class="jh-label ${p.tone}" style="top:${y(p.price)*100/295}%;left:${X(p.index)/9}%">${p.label}</span>`).join('');
   const overlays=lines.map((v,k)=>plot(v[1],'hc-curve hc-series-'+k)).join('');
   const ticks=N<=4?[...rows.keys()]:Array.from({length:5},(_,k)=>Math.round(k*(N-1)/4));
   const crossesDay=hDate(start).slice(0,10)!==hDate(start+step*(N-1)).slice(0,10);
@@ -103,9 +107,9 @@ function historyChart(spec){
       <svg role="img" aria-label="${esc(picTitle+'。'+description)}" viewBox="0 0 900 295" preserveAspectRatio="none">
         ${shade}${grid}<path class="hc-guide" d="M0 234H900"/>
         ${Number.isInteger(highlight)?'<rect x="'+highlight*dx+'" width="'+dx+'" height="295" class="hc-highlight"/>':''}
-        ${marks}${trace}${stripes}${overlays}
+        ${zones}${marks}${trace}${stripes}${overlays}${swingLine}
       </svg>
-      <div class="hc-hair" style="left:${X(focus)/9}%"></div>
+      <div class="hc-hair" style="left:${X(focus)/9}%"></div>${swingLabels}
       <div class="hc-scale">${bands.map(v=>'<span style="top:'+y(v)*100/295+'%">'+hm(v,high-low>180?0:2)+'</span>').join('')}<span style="top:87%">${ticker}</span></div>
     </div>
     <div class="hc-time${crossesDay?' hc-dates':''}">${ticks.map(tickLabel).join('')}</div></div>

@@ -1,11 +1,16 @@
 # PowerShell 7. Build *only* the named course files, with UTF-8 entry names and portable ZIP paths.
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-foreach ($check in 'build.cjs','tests/content.cjs','tests/foundation.cjs','tests/history.cjs','tests/handouts.cjs') {
+foreach ($check in 'build.cjs','tests/content.cjs','tests/foundation.cjs','tests/history.cjs','tests/handouts.cjs','tests/jianghe.cjs') {
     & node (Join-Path $root $check)
     if ($LASTEXITCODE -ne 0) { throw "Failed $check" }
 }
 $files = @(
+    '江河专项.md','tools/jianghe-sources.cjs','tools/jianghe-coach.cjs','tools/print-jianghe.cjs',
+    'tests/jianghe.cjs','tests/jianghe-ui.cjs','src/jianghe.css','src/jianghe.js','src/jianghe-lessons.js',
+    'src/jianghe-actions.js','src/jianghe-ui.js','src/jianghe-study.js',
+    '.agents/skills/jianghe-coach/SKILL.md','.agents/skills/jianghe-coach/agents/openai.yaml',
+    'references/jianghe/NOTICE.md','references/jianghe/SHA256SUMS',
     'index.html','README.md','从零开始.md','历史研判.md','行情来源.md','交易小词典.md','技术课库.md','课程讲义.md','AGENTS.md',
     'learning/学习进度模板.md','learning/作业模板.md','learning/手册示范.md',
     'build.cjs','package.ps1','.gitignore','.gitattributes',
@@ -23,11 +28,17 @@ $files = @(
     'src/topics-indicators.js','src/topics-methods.js','src/topics-pairs.js','src/topics-price.js','src/topics-schools.js',
     'src/topics-volume.js','src/words.js','src/workshop.js'
 )
+# Include just the 57 verified source texts, never local notes or arbitrary neighboring files.
+foreach ($line in Get-Content -LiteralPath (Join-Path $root 'references/jianghe/SHA256SUMS')) {
+    if ($line -cnotmatch '^[a-f0-9]{64}  (LICENSE|(?:capabilities/)?[a-z][a-z-]+\.md)$') { throw 'Unexpected Jianghe source path' }
+    $files += 'references/jianghe/' + $Matches[1]
+}
+if (($files | Sort-Object -Unique).Count -ne $files.Count) { throw 'Duplicate package entry' }
 foreach ($file in $files) {
     $item = Get-Item -LiteralPath (Join-Path $root $file) -Force
     if ($item.PSIsContainer -or $item.LinkType) { throw "Expected a regular file for $file" }
 }
-$out = Join-Path $root '看盘练习室-现货研判版.zip'
+$out = Join-Path $root '看盘练习室-江河专项版.zip'
 $temp = [IO.MemoryStream]::new()
 try {
     $zip = [IO.Compression.ZipArchive]::new($temp, [IO.Compression.ZipArchiveMode]::Create, $true, [Text.Encoding]::UTF8)

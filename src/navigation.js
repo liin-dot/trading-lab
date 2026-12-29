@@ -1,6 +1,7 @@
 // Store only view coordinates in browser history. Notes and grades always come from the current data.
 let usingHistory=!!window.history?.pushState;
 function viewHash(){
+  if(page==='jianghe')return jhHash(s.jh);
   if(page==='workshop')return '#workshop/'+(s.workshop.step+1);
   if(page==='start')return '#start/'+(s.start.at+1);
   if(['field','sample','seminar'].includes(page))return '#'+page+'/'+s.field.theme+(page==='field'?'/'+(s.field.variant+1):'');
@@ -17,7 +18,7 @@ function viewHash(){
 function recordView(push=false){
   if(!usingHistory)return;
   const {theme,variant,mode,symbol,horizon,thin}=s.field;
-  const state={labView:true,view:page,workshopStep:s.workshop.step,basicIndex:s.start.at,studyView:{theme,variant,mode,symbol,horizon,thin},browse:{...s.library.browse},returnToStudy:s.library.returnToStudy,
+  const state={labView:true,view:page,jhView:jhCoordinates(s.jh),workshopStep:s.workshop.step,basicIndex:s.start.at,studyView:{theme,variant,mode,symbol,horizon,thin},browse:{...s.library.browse},returnToStudy:s.library.returnToStudy,
     current:s.library.current,week:s.week,tab:s.tab,caseId:s.caseId,four,scroll:window.scrollY};
   try{
     if(push&&location.hash!==viewHash())history.pushState(state,'',viewHash());
@@ -33,6 +34,12 @@ function useLocation(state){
     // A history entry may come from a previous build. Validate its navigation fields just like a backup.
     try{
       const {view,week,tab,caseId,four:priorFour,current,browse,returnToStudy,studyView}=state;
+      if(view==='jianghe'){
+        const nav={...jhDefault(),...state.jhView};
+        jhValidate(nav);
+        Object.assign(s.jh,jhCoordinates(nav));
+        jhPoint=0;
+      }
       if(['field','sample','seminar'].includes(view)){
         const nav={...emptyField(),...studyView};validateField(nav);
         if(view!==nav.mode)throw Error('Mismatched field view');
@@ -50,7 +57,9 @@ function useLocation(state){
     }catch{/* Fall back to the publicly readable hash below. */}
   }
   const [type,key,panel]=location.hash.slice(1).split('/');
-  if(type==='workshop'){
+  if(type==='jianghe'){
+    page='jianghe';jhLocation(s.jh,key,panel);jhPoint=0;
+  }else if(type==='workshop'){
     page='workshop';if(/^[1-5]$/.test(key))s.workshop.step=Number(key)-1;
   }else if(type==='start'){
     page='start';

@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0');
 const utc=()=>new Date().toISOString().slice(0,16).replace('T',' ')+' UTC';
 const defaultBrowse=()=>({mode:'categories',category:'',q:'',level:'',status:''});
 const emptyLibrary=()=>({browse:defaultBrowse(),plan:[],recent:[],current:'',returnToStudy:false});
-const empty=()=>({v:1,notes:{},quiz:{},done:{},gates:{},reviews:{},checks:{},drills:{},book:{},history:[],log:[],draft:{},week:0,tab:0,caseId:0,library:emptyLibrary(),start:emptyStart(),field:emptyField(),workshop:emptyWorkshop()});
+const empty=()=>({v:1,notes:{},quiz:{},done:{},gates:{},reviews:{},checks:{},drills:{},book:{},history:[],log:[],draft:{},week:0,tab:0,caseId:0,library:emptyLibrary(),start:emptyStart(),field:emptyField(),workshop:emptyWorkshop(),jh:jhDefault()});
 let writable=true;
 let s=empty();
 function restoreProgress(){
@@ -16,10 +16,11 @@ function restoreProgress(){
 // Keep the v1 week index as the stage number so earlier notes and backups still open.
 function resumeView(data){
   if(data.view==='study'&&data.library.current)return 'study';
-  return ['library','course','chart','book','log','screen','field','sample','seminar','workshop'].includes(data.view)?data.view:'start';
+  return ['library','course','chart','book','log','screen','field','sample','seminar','workshop','jianghe'].includes(data.view)?data.view:'start';
 }
 let page='start', four=false, bar=-1, timer;
 const icons={
+  jianghe:'M3 19 9 5l6 10 6-12M3 22h18',
   start:'M2 9l10-5 10 5-10 5L2 9zm4 2v6q6 5 12 0v-6m4-2v7',
   field:'M3 19V5M3 19h18M6 15l5-6 4 3 5-8M16 4h4v4',
   library:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -85,6 +86,8 @@ function readBackup(raw,onStartup=false){
   validateStart(b.start);
   if(b.workshop===undefined)b.workshop=emptyWorkshop();
   validateWorkshop(b.workshop);
+  if(b.jh===undefined)b.jh=jhDefault();
+  jhValidate(b.jh);
   if(b.field===undefined)b.field=emptyField();
   validateField(b.field);
   if(['field','sample','seminar'].includes(b.view)&&b.view!==b.field.mode)throw Error('Invalid reading mode');
@@ -100,7 +103,7 @@ function drill(i=s.caseId){
 function route(target,replace=false){
   rememberScroll();
   if(!replace&&['book','log','chart'].includes(target)&&['study','course','library'].includes(page))s.library.returnToStudy=page==='study';
-  if(['library','study','course','start','screen','field','sample','seminar','workshop'].includes(target))s.library.returnToStudy=false;
+  if(['library','study','course','start','screen','field','sample','seminar','workshop','jianghe'].includes(target))s.library.returnToStudy=false;
   page=target;render();window.scrollTo(0,0);
   byId('main').focus({preventScroll:true});
   recordView(!replace);
@@ -113,9 +116,9 @@ function toWeek(w,t){
 function openCase(i){s.caseId=i;bar=-1;four=false;save();route('chart')}
 function render(){
   const tab=page==='study'?'library':['screen','workshop'].includes(page)?'start':['sample','seminar'].includes(page)?'field':page;
-  byId('nav').innerHTML=[['start','交易基础'],['library','技术库'],['field','研判'],['course','系统课'],['chart','读图'],['book','手册'],['log','日志']].map(([id,t])=>button(icon(id)+t,'nav',id,tab===id?'active':'')).join('');
+  byId('nav').innerHTML=[['start','交易基础'],['library','技术库'],['jianghe','江河'],['field','研判'],['course','系统课'],['chart','读图'],['book','手册'],['log','日志']].map(([id,t])=>button(icon(id)+t,'nav',id,tab===id?'active':'')).join('');
   byId('nav').querySelector('.active').setAttribute('aria-current','page');
-  byId('main').innerHTML=({start:starter,screen:screenReader,workshop:workshopPage,field:fieldPage,sample:fieldPage,seminar:fieldPage,library,study,course,chart,book,log})[page]();
+  byId('main').innerHTML=({start:starter,screen:screenReader,workshop:workshopPage,field:fieldPage,sample:fieldPage,seminar:fieldPage,library,study,course,chart,book,log,jianghe:jhPage})[page]();
   if(page==='start'){
     const active=byId('start-side').querySelector('[aria-current]');
     if(active&&active.offsetTop+active.clientHeight>byId('start-side').clientHeight)byId('start-side').scrollTop=Math.max(0,active.offsetTop-120);

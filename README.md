@@ -4,12 +4,13 @@
 
 双击 [index.html](index.html) 即可离线阅读。第一次打开进入「交易基础」，此后优先恢复原来的页面。已打开旧版时刷新课本，旧链接会保留所在课。使用文件路径时建议每次在同一浏览器打开同一个文件。无需注册、接入账户或下载实时行情。课程只作纸面模拟。
 
-[交易基础讲义](从零开始.md) · [历史研判与讲评](历史研判.md) · [数据来源与复核](行情来源.md) · [交易小词典](交易小词典.md) · [技术课库](技术课库.md) · [系统课](课程讲义.md) · [作业模板](learning/作业模板.md) · [手册示范](learning/手册示范.md) · [学习进度模板](learning/学习进度模板.md)
+[江河裸 K 专项](江河专项.md) · [交易基础讲义](从零开始.md) · [历史研判与讲评](历史研判.md) · [数据来源与复核](行情来源.md) · [交易小词典](交易小词典.md) · [技术课库](技术课库.md) · [系统课](课程讲义.md) · [作业模板](learning/作业模板.md) · [手册示范](learning/手册示范.md) · [学习进度模板](learning/学习进度模板.md)
 
 ## 怎样使用这套课
 
 | 当前问题 | 从这里进入 | 提交什么能看出是否理解 |
 |---|---|---|
+| 江河怎么画进攻位和防守位 | [第 5 章 · ETH 两次冲高](index.html#jianghe/5) · [独立标注](index.html#jianghe/blind/1) | 画出 A、B、C，注明确认时刻和放弃条件 |
 | 技术分析能解决什么 | [第 1 课 · 一次收盘突破](index.html#start/1) | 一条可复查的事实、一条会被新价格否定的判断 |
 | 怎么从成交读出价格与数量 | [第 2 课 · 盘口](index.html#start/2) · [模拟逐笔成交](index.html#screen) | 说明最新价、中间价和自己能成交多少有何区别 |
 | 一根 K 线能看出多少 | [第 6 课 · 合成 K 线](index.html#start/6) · [第 7 课 · 长下影](index.html#start/7) | 用分钟记录复原小时柱，列出仍无法得知的过程 |
@@ -19,6 +20,15 @@
 | 能否独立判断 | [第 19 课 · ETH 盲读](index.html#start/19) · [历史研判](index.html#field/price/1) | 一份原判、一种竞争解释、一次保留原文的订正 |
 | 想比较 BTC 和 ETH | [第 3 课 · 计价单位](index.html#start/3) · [同步和后续变化](index.html#sample/markets) | 分清同期表现、后续涨跌、相对比值 |
 | 想检验一个常见说法 | [放量突破与后续表现](index.html#sample/volume) | 报告两组分母、两期差异和至少一项可能的混杂因素 |
+
+### 江河裸 K 专项
+
+打开主菜单「江河」，或直接从[第一章](index.html#jianghe/1)开始。新增的十二章与原有 20 节基础课和 84 节技术课分别记录进度。用 9 月 23 日的 ETH 小时图分四步看证据，再做一组新行情的书面题。每章可核对首答、订正、换图推演，另有[以损定仓模拟器](index.html#jianghe/11)。[纸面讲义](江河专项.md)包含原始价格表。
+
+- [结构盲练](index.html#jianghe/blind/1)有 12 个 BTC 或 ETH 历史片段。图上点选或按柱号标 A、B、C，写出依据、撤销条件和模拟方案。锁定后可核对标注与分类，逐小时揭晓后四根。文字保留原判、每一步补充和最终复盘。自动核对仅覆盖能客观复算的部分。
+- [样本检验](index.html#jianghe/sample/1)对照六种简化条件，比较两种市场、三个期限、两种间隔，允许导出逐行 CSV。第一项先对盘中越高取间隔，再筛收盘突破。固定时段取点、间隔和比率均为本项目的教学约定。分母和观察期见[检验说明](江河专项.md#sample)。
+- [知识库](index.html#jianghe/cards/n-structure)可以离线查阅 52 篇专题、总览、速查、术语和索引。原作交易员江河，整理 Trader_TX，采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。本地版为非官方教学改编，仅供非商业学习。详见[固定版本、许可和修改说明](references/jianghe/NOTICE.md)。
+- 将本目录作为项目打开，可用[项目内教练技能](.agents/skills/jianghe-coach/SKILL.md)，例如“用 $jianghe-coach 批改我第 5 章的作业，先看标注再看执行”。“复制给教练”只复制文字，需要自己贴到对话中。未设置全局技能或联网更新。
 
 ### 交易基础
 
@@ -123,27 +133,30 @@
 - 随时可以用右上角的“备份与导出”保存 JSON，包括清单顺序、浏览位置、答案、自测、作业和模拟记录。支持旧版 v1 备份。新版基础题已重写，旧版的基础自测、回放和原笔记归档在对应课程及报告中，单独保留。旧版章末练习、技术课和系统课进度继续有效。移动课本、更换浏览器或清理站点数据可能让旧记录不再可见。导入覆盖当前浏览器的课程记录，导入前请备份。Markdown 报告便于阅读和批改，恢复请用 JSON。
 - 读图 A～R 为虚构练习，表内用模拟点数和模拟量。前 18 根小时线已知，另 4 根逐根揭晓。每 4 根完整小时柱合为一根 4H，日线背景如有需要由题目给出。题目不是实时行情，也不是从历史样本估计的胜率。
 - 只观察自己依法可访问的公开现货图表。BTC/USDT 是默认练习对象，可替换成一种同源现货交易对。日线以 UTC 为界，先核对图表的真实分段。参考资料中的场所仅用于了解数据和规则，不需要开通账户。不要提供账号、资金余额、私钥或交易权限。
-- 课程不包含永续合约、杠杆或做空。若练习源为合约，不能直接套用现货的数量、成交量或成本假设。客观风险可参阅 [FINRA 加密资产风险说明](https://www.finra.org/investors/investing/investment-products/crypto-assets/risks)。
+- 纸面练习范围限于现货。江河知识库保留原资料的其他市场案例和原文观点。若练习源为合约，不能直接套用现货的数量、成交量或成本假设。客观风险可参阅 [FINRA 加密资产风险说明](https://www.finra.org/investors/investing/investment-products/crypto-assets/risks)。
 
 ## 项目维护
 
-课程源文件在 `src`。运行 `node build.cjs` 校验并生成单文件课本、交易基础、技术课库、系统课、词典和历史研判讲义。归档已包含在 `src/market.js`，构建与阅读都不会联网。`tools/get-history.ps1` 和 `tools/compile-history.cjs` 仅在需要复取交易所原始文件时使用，见 [行情来源](行情来源.md)。
+课程源文件在 `src`。运行 `node build.cjs` 校验并生成单文件课本、交易基础、技术课库、系统课、词典、历史研判与江河专项讲义。归档已包含在 `src/market.js`，构建与阅读都不会联网。`tools/get-history.ps1` 和 `tools/compile-history.cjs` 仅在需要复取交易所原始文件时使用，见 [行情来源](行情来源.md)。
 
 - 基础案例在 `basics*.js`、`solutions.js`、`field-examples.js`。综合实训在 `workshop.js`，模拟屏幕在 `screen.js`，图表共用 `history.js`。
 - 研判定义、样本检验和案例讲评在 `field-studies.js`、`field-answers.js`，批改示范在 `marking.js`，计算提示和中途记录在 `diagnosis.js`。原判、样本对照与分层研讨分别在 `field.js`、`comparison.js` 和 `seminar.js`。讲义生成器为 `tools/print-history.cjs`。
+- 江河课文、取点、盲练、检验与资料页在 `src/jianghe*.js`。构建时由 `tools/jianghe-sources.cjs` 核对资料摘要，`tools/print-jianghe.cjs` 生成纸面讲义。`node tools/jianghe-coach.cjs blind 1` 可在终端读取首题已知的 21 根，其他用法见教练技能。
 - 专题课关联和术语在 `catalog.js`、`introductions.js` 和 `words.js`。保持已有课号与旧备份键稳定。
 
-以下各项从项目根目录运行。前四组检查只需 Node。浏览器回归使用 playwright-core 和 Chrome，测试在临时浏览器配置中进行。指定环境变量 `BROWSER_CHANNEL=msedge` 可使用 Edge。playwright-core 安装在其他目录时，将模块绝对路径作为测试文件后的第一个参数，截图目录可作第二个参数。
+以下各项从项目根目录运行。前五组检查只需 Node。浏览器回归使用 playwright-core 和 Chrome，测试在临时浏览器配置中进行。指定环境变量 `BROWSER_CHANNEL=msedge` 可使用 Edge。playwright-core 安装在其他目录时，将模块绝对路径作为测试文件后的第一个参数，截图目录可作第二个参数。
 
 ```sh
 node tests/content.cjs
 node tests/foundation.cjs
 node tests/history.cjs
 node tests/handouts.cjs
+node tests/jianghe.cjs
+node tests/jianghe-ui.cjs
 node tests/beginners.cjs
 node tests/field.cjs
 node tests/library.cjs
 node tests/smoke.cjs
 ```
 
-运行 `pwsh -File package.ps1` 会重建课程、运行静态核对，按文件清单生成 `看盘练习室-现货研判版.zip`。个人进度、导出记录、下载缓存和测试截图不会进入压缩包。解压后双击 `index.html` 即可学习。如果只需要互动版，可以单独保存这个 HTML 文件。
+运行 `pwsh -File package.ps1` 会重建课程、运行静态核对，按文件清单生成 `看盘练习室-江河专项版.zip`。个人进度、导出记录、下载缓存和测试截图不会进入压缩包。解压后双击 `index.html` 即可学习。如果只需要互动版，可以单独保存这个 HTML 文件。

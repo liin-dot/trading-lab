@@ -1,5 +1,6 @@
 document.addEventListener('input',e=>{
   const target=e.target,{bind,id,check}=target.dataset;
+  if(target.dataset.jh)return jhInput(target);
   if(target.hasAttribute('data-history-picker'))return pointHistory(target.closest('.history-figure'),Number(target.value));
   if(target.hasAttribute('data-case-field')||target.hasAttribute('data-case-check')||target.hasAttribute('data-field-topic')||target.hasAttribute('data-field-note'))return fieldInput(target);
   if(target.hasAttribute('data-workshop-note')){s.workshop.notes[Number(target.dataset.workshopNote)]=target.value;save();return}
@@ -34,6 +35,7 @@ document.addEventListener('click',e=>{
   const control=e.target.closest('[data-cmd]');
   if(!control)return;
   const {cmd,x}=control.dataset,n=Number(x),item=activeItem(),i=item?.key,w=s.week;
+  if(cmd.startsWith('jh-'))return jhAction(cmd.slice(3),x,control);
   if(cmd.startsWith('lesson-'))return workshopAction(cmd,x,n,control);
   if(cmd.startsWith('basic-'))return basicAction(cmd,n,x);
   if(cmd.startsWith('field-'))return fieldAction(cmd,x,n);
@@ -136,7 +138,7 @@ byId('file').onchange=async e=>{
   try{
     const b=readBackup(await file.text());
     if(!confirm('载入后会替换此浏览器中的全部学习记录。建议先导出备份。确定载入？'))return;
-    s=b;writable=true;four=s.four===true;bar=-1;returnPosition=0;returnFocus='';
+    s=b;writable=true;four=s.four===true;bar=-1;returnPosition=0;returnFocus='';jhPoint=0;jhFind='';
     byId('files').close();route(resumeView(s),true);flash('备份已载入');
   }catch{byId('files').close();flash('无法读取，请选择本课程导出的 JSON 备份')}
 };

@@ -6,10 +6,19 @@ const html=read('index.html'),script=html.match(/<script>([\s\S]*)<\/script>/)[1
 const ctx=vm.createContext({window:{addEventListener(){}},document:{addEventListener(){},getElementById(){return {}}}});
 const {basics,firstRead,allIds,categories,words,activities,labels}=vm.runInContext(
   script.slice(0,script.lastIndexOf('startReader();'))+'\n;({basics,firstRead,allIds,categories,words,activities,labels})',ctx);
-const printed=['历史研判.md','行情来源.md','README.md','从零开始.md','交易小词典.md','技术课库.md','课程讲义.md','learning/作业模板.md','learning/学习进度模板.md','learning/手册示范.md'];
+const printed=['江河专项.md','references/jianghe/NOTICE.md','历史研判.md','行情来源.md','README.md','从零开始.md','交易小词典.md','技术课库.md','课程讲义.md','learning/作业模板.md','learning/学习进度模板.md','learning/手册示范.md'];
 const routes=new Set(['','screen','start','library','course','book','log','chart','library/plan','library/recent','library/categories','library/all','seminar/volume','seminar/price','seminar/markets',...[1,2,3,4,5].map(n=>'workshop/'+n),
   ...categories.flatMap(c=>['field/'+c.id+'/1','field/'+c.id+'/2','sample/'+c.id]),
   ...basics.map((b,i)=>'start/'+(i+1)),...allIds.map(id=>'topic/'+id),...categories.map(c=>'category/'+c.id),...[...labels].map(c=>'chart/'+c)]);
+for(let i=1;i<=12;i++){routes.add('jianghe/'+i);routes.add('jianghe/blind/'+i)}
+for(let i=1;i<=6;i++)routes.add('jianghe/sample/'+i);
+for(const id of Object.keys(require('../tools/jianghe-sources.cjs').docs))routes.add('jianghe/cards/'+id);
+const jhManual=read('江河专项.md');
+for(const [i,l] of vm.runInContext('jhLessons',ctx).entries()){
+  assert(jhManual.includes(l.question)&&jhManual.includes(l.why)&&jhManual.includes(l.task));
+  assert(jhManual.includes('index.html#jianghe/blind/'+(i+1)));
+}
+assert(jhManual.includes('18 / 40')&&jhManual.includes('18 / 46'));
 let localLinks=0,webLinks=0;
 for(const file of printed){
   const text=read(file);

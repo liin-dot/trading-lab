@@ -105,7 +105,8 @@ function casePanel(){
     <details class="calculation-aid"><summary>对照计算所需的原始数值与提示</summary>
       <dl>${data.map(([n,val])=>'<div><dt>'+esc(n)+'</dt><dd>'+esc(val)+'</dd></div>').join('')}</dl>
       <p>${info.hint}</p></details>
-    <div id="record-body" tabindex="-1">${locked?recordResult(o,r,v):caseForm(o,r)}</div>`;
+    <div id="record-body" tabindex="-1">${locked?recordResult(o,r,v):caseForm(o,r)}</div>
+    ${id==='structure'&&v===1?'<div class="field-link"><div>同一时刻换一个问题，波段拐点与固定时段的高点有何区别？</div>'+jhBtn('江河专项 · 进攻与防守','lesson',4)+'</div>':''}`;
 }
 function caseChoice(r,key,label,options){
   return `<fieldset class="field-choice"><legend>${label}</legend>${options.map((x,i)=>`<label><input type="radio" name="field-${key}" data-case-field="${key}" value="${i}" ${r[key]===i?'checked':''}>${esc(x)}</label>`).join('')}</fieldset>`;
