@@ -19,8 +19,8 @@
 .lab-graph .pos{fill:#338576}
 .lab-graph .neg{fill:#bd735d}
 .lab-graph .zone{fill:#f1e1be}
-.lab-graph .rising rect,.lab-graph .rising path{fill:#bd513e;stroke:#bd513e}
-.lab-graph .falling rect,.lab-graph .falling path{fill:#fff;stroke:#0b7666;stroke-width:2}
+.lab-graph .rising rect,.lab-graph .rising path{fill:#0b8469;stroke:#0b8469}
+.lab-graph .falling rect,.lab-graph .falling path{fill:#fff;stroke:#d34c3c;stroke-width:2}
 .lab-graph .flat rect,.lab-graph .flat path{fill:#536364;stroke:#536364}
 .candle-key{font-size:12px;line-height:1.65;color:#526660;margin:-6px auto 12px;text-align:center;text-wrap:balance}
 @media(max-width:560px){.example-lab{padding:13px}.lab-metrics>div{padding:8px 10px}.lab-metrics strong{font-size:15px}.lab-metrics small{font-size:12px}.lab-graph text{font-size:15px}.lab-controls input{height:31px}.lab-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}}

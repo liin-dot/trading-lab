@@ -87,7 +87,7 @@ function jhDraw(o,r){
         ${i%4===0&&i<sz-2||i===sz-1?`<span>${i+1}</span>`:''}</button>`
     }).join('')}
     </div><div class="jh-scale">${[hi,(hi+lo)/2,lo].map(v=>`<small style="top:${y(v)}%">${hm(v)}</small>`).join('')}</div></div>
-    <p class="jh-small">横轴为柱号 · 红实心收高或持平 / 绿空心收低　${r.shown?'浅绿底为新揭晓':''}</p>
+    <p class="jh-small">横轴为柱号 · 绿实心收高或持平 / 红空心收低　${r.shown?'浅绿底为新揭晓':''}</p>
     <div class="row">${zones.map((z,k)=>z?`<b>${'ABC'[k]}　${k?hm(z[0])+'～'+hm(z[1]):hm(z[0])}</b>`:'').join('')}</div>
     <details><summary>逐根核对开高低收 · UTC</summary>${studyTable('USDT',['柱号','开始 UTC','开','高','低','收'],rows.map((row,i)=>[i+1,hTime(o.index-20+i),...row.slice(0,4).map(n=>hm(n))]),sz-1)}</details>`;
 }

@@ -1,5 +1,13 @@
 // References for independently accessible topic lessons.
 const references = {
+  forex:['欧洲中央银行 · 货币之间的兑换比率','https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/role_of_exchange_rates.en.html'],
+  stockshare:['Investor.gov · 股票与公司所有权','https://www.investor.gov/introduction-investing/investing-basics/glossary/stock'],
+  funds:['Investor.gov · 共同基金','https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds-etfs/mutual-funds'],
+  bonds:['Investor.gov · 债券','https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds'],
+  futures:['CME · 合约规格与单位','https://www.cmegroup.com/education/courses/introduction-to-futures/learn-about-contract-specifications'],
+  perpetual:['Coinbase · 永续合约与保证金','https://www.coinbase.com/learn/perpetual-futures/what-are-perpetual-futures'],
+  trendintro:['Fidelity · 用高点和低点理解趋势','https://www.fidelity.com/learning-center/trading-investing/technical-analysis/basic-concepts-trend'],
+  depthref:['CME · 买卖报价与深度','https://www.cmegroup.com/education/articles-and-reports/understanding-the-cme-liquidity-tool-methodology'],
   archive: ['Binance · 现货历史归档与校验方式', 'https://github.com/binance/binance-public-data'],
   analysis: ['StockCharts · 技术分析关注哪些数据', 'https://chartschool.stockcharts.com/table-of-contents/overview/technical-analysis'],
   ask: ['Investor.gov · 卖方报价', 'https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price'],

@@ -48,7 +48,7 @@ function weekText(i){
 function report(){
   const plan=s.library.plan.map((id,i)=>(i+1)+'. '+catalog[id].title+' · '+progressLabels[lessonStatus(id)]).join('\n');
   const learned=allIds.filter(id=>!catalog[id].original&&lessonStatus(id)>0).map(id=>topicText(catalog[id]));
-  return `# 看盘练习室 · 交易技术学习记录\n\n导出于 ${utc()}。只做纸面模拟。\n\n${basicReport()}${workshopReport()}${fieldReport()}${jhReport()}## 我的清单\n\n${plan||'未添加'}\n\n## 技术专题\n\n${learned.join('\n\n')||'暂无独立专题记录'}\n\n已收录于系统课的作业在以下阶段列出。\n\n`+[...stages,...forward].map((_,i)=>'## '+weekText(i)).join('\n\n')+
+  return `# 看盘练习室 · 交易技术学习记录\n\n导出于 ${utc()}。只做纸面模拟。\n\n${primerReport()}${basicReport()}${workshopReport()}${fieldReport()}${jhReport()}## 我的清单\n\n${plan||'未添加'}\n\n## 技术专题\n\n${learned.join('\n\n')||'暂无独立专题记录'}\n\n已收录于系统课的作业在以下阶段列出。\n\n`+[...stages,...forward].map((_,i)=>'## '+weekText(i)).join('\n\n')+
   '\n\n## 模拟读图\n\n'+[...labels].map((_,i)=>caseText(i)).filter(Boolean).join('\n\n')+
   '\n\n## 手册草稿\n\n'+bookText()+'\n\n'+s.history.map((b,i)=>'## v'+(i+1)+' · '+b.at+'\n\n'+bookText(b)).join('\n\n')
 }

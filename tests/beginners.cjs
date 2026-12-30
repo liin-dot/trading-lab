@@ -15,7 +15,13 @@ const file=pathToFileURL(path.resolve(process.env.LAB_FILE||path.join(__dirname,
     p.setDefaultTimeout(5500);
     const el=sel=>p.locator(sel);
     const btn=(cmd,v)=>el('[data-cmd="'+cmd+'"]'+(v!=null?'[data-x="'+v+'"]':'')+':visible').first();
-    const click=(cmd,v)=>btn(cmd,v).click();
+    const click=async(cmd,x)=>{
+      if(cmd==='nav'&&!['home','start','library','study'].includes(x)){
+        await p.locator('#nav [data-cmd=primer-menu]').click();
+        return p.locator('#course-menu [data-cmd=nav][data-x="'+x+'"]').click();
+      }
+      return btn(cmd,x).click();
+    };
     const get=sel=>el(sel).innerText();
     const nav=async n=>{await p.goto(file+'#start/'+n);await el('[data-first-note]').waitFor({state:'attached'});assert.equal(await p.evaluate(()=>s.start.at),n-1)};
     const shot=async(name,fullPage=false)=>{if(process.argv[3])await p.screenshot({path:path.join(process.argv[3],name+'.png'),fullPage})};
@@ -37,7 +43,7 @@ const file=pathToFileURL(path.resolve(process.env.LAB_FILE||path.join(__dirname,
         else await field.fill(String(v));
       }
     };
-    await p.goto(file);
+    await p.goto(file);assert.match(p.url(),/#home$/);await click('nav','start');
     assert.match(p.url(),/#start\/1$/);assert.equal(await el('.start-link').count(),20);
     assert.equal(await get('main h1'),'突破已经发生，为什么还不能断言会涨？');
     const archive=()=>el('.history-figure').evaluate(e=>JSON.parse(e.dataset.archive));

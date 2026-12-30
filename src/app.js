@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0');
 const utc=()=>new Date().toISOString().slice(0,16).replace('T',' ')+' UTC';
 const defaultBrowse=()=>({mode:'categories',category:'',q:'',level:'',status:''});
 const emptyLibrary=()=>({browse:defaultBrowse(),plan:[],recent:[],current:'',returnToStudy:false});
-const empty=()=>({v:1,notes:{},quiz:{},done:{},gates:{},reviews:{},checks:{},drills:{},book:{},history:[],log:[],draft:{},week:0,tab:0,caseId:0,library:emptyLibrary(),start:emptyStart(),field:emptyField(),workshop:emptyWorkshop(),jh:jhDefault()});
+const empty=()=>({v:1,notes:{},quiz:{},done:{},gates:{},reviews:{},checks:{},drills:{},book:{},history:[],log:[],draft:{},week:0,tab:0,caseId:0,library:emptyLibrary(),start:emptyStart(),field:emptyField(),workshop:emptyWorkshop(),jh:jhDefault(),primer:emptyPrimer()});
 let writable=true;
 let s=empty();
 function restoreProgress(){
@@ -16,9 +16,9 @@ function restoreProgress(){
 // Keep the v1 week index as the stage number so earlier notes and backups still open.
 function resumeView(data){
   if(data.view==='study'&&data.library.current)return 'study';
-  return ['library','course','chart','book','log','screen','field','sample','seminar','workshop','jianghe'].includes(data.view)?data.view:'start';
+  return ['primer','start','library','course','chart','book','log','screen','field','sample','seminar','workshop','jianghe'].includes(data.view)?data.view:'home';
 }
-let page='start', four=false, bar=-1, timer;
+let page='home', four=false, bar=-1, timer;
 const icons={
   jianghe:'M3 19 9 5l6 10 6-12M3 22h18',
   start:'M2 9l10-5 10 5-10 5L2 9zm4 2v6q6 5 12 0v-6m4-2v7',
@@ -84,6 +84,8 @@ function readBackup(raw,onStartup=false){
     if(onStartup&&b.view==='library')b.view='start';
   }
   validateStart(b.start);
+  if(b.primer===undefined)b.primer=emptyPrimer();
+  validatePrimer(b.primer);
   if(b.workshop===undefined)b.workshop=emptyWorkshop();
   validateWorkshop(b.workshop);
   if(b.jh===undefined)b.jh=jhDefault();
@@ -101,9 +103,10 @@ function drill(i=s.caseId){
   return s.drills[i]??={before:'',after:'',at:'',action:'等待',revealed:0,past:[]};
 }
 function route(target,replace=false){
+  if(byId('course-menu').open)byId('course-menu').close();
   rememberScroll();
   if(!replace&&['book','log','chart'].includes(target)&&['study','course','library'].includes(page))s.library.returnToStudy=page==='study';
-  if(['library','study','course','start','screen','field','sample','seminar','workshop','jianghe'].includes(target))s.library.returnToStudy=false;
+  if(['primer','home','library','study','course','start','screen','field','sample','seminar','workshop','jianghe'].includes(target))s.library.returnToStudy=false;
   page=target;render();window.scrollTo(0,0);
   byId('main').focus({preventScroll:true});
   recordView(!replace);
@@ -116,9 +119,9 @@ function toWeek(w,t){
 function openCase(i){s.caseId=i;bar=-1;four=false;save();route('chart')}
 function render(){
   const tab=page==='study'?'library':['screen','workshop'].includes(page)?'start':['sample','seminar'].includes(page)?'field':page;
-  byId('nav').innerHTML=[['start','交易基础'],['library','技术库'],['jianghe','江河'],['field','研判'],['course','系统课'],['chart','读图'],['book','手册'],['log','日志']].map(([id,t])=>button(icon(id)+t,'nav',id,tab===id?'active':'')).join('');
-  byId('nav').querySelector('.active').setAttribute('aria-current','page');
-  byId('main').innerHTML=({start:starter,screen:screenReader,workshop:workshopPage,field:fieldPage,sample:fieldPage,seminar:fieldPage,library,study,course,chart,book,log,jianghe:jhPage})[page]();
+  renderReaderHeader(tab);
+  byId('main').innerHTML=({home:primerHome,primer:primerLesson,start:starter,screen:screenReader,workshop:workshopPage,field:fieldPage,sample:fieldPage,seminar:fieldPage,library,study,course,chart,book,log,jianghe:jhPage})[page]();
+  if(page==='primer')initPrimerLesson();
   if(page==='start'){
     const active=byId('start-side').querySelector('[aria-current]');
     if(active&&active.offsetTop+active.clientHeight>byId('start-side').clientHeight)byId('start-side').scrollTop=Math.max(0,active.offsetTop-120);
@@ -129,10 +132,11 @@ function render(){
 // Preserve the open solution and adjusted example when grading.
 function renderReading(){
   const opened=[...document.querySelectorAll('.reading details')].map(d=>d.open);
-  const demo=byId('example-lab');
+  const demo=byId('example-lab'),sample=document.querySelector('main .real-study');
   render();
   document.querySelectorAll('.reading details').forEach((d,i)=>d.open=opened[i]);
   if(demo&&byId('example-lab'))byId('example-lab').replaceWith(demo);
+  if(sample)document.querySelector('main .real-study')?.replaceWith(sample);
 }
 function course(){
   const w=s.week, title=[...stages,...forward];
@@ -165,10 +169,11 @@ function lesson(item=catalog['l'+(currentLesson()+1)],standalone=false){
     <div class="spread"><span class="eyebrow ink">${label}</span>${s.done[i]?'<b class="pass">✓ 已完成</b>':original?button('去读图 '+practice[i][0]+icon('arrow'),'case',labels.indexOf(practice[i][0]),'jump'):''}</div>
     <${standalone?'h1':'h2'}>${title}</${standalone?'h1':'h2'}>
     ${introduction(id)}
+    ${realExample(id)}
     <p class="lead"><strong>这节课练什么</strong>　${goal}</p>
     ${original&&standalone?`<p class="hint"><strong>选学提示</strong>${selfStudyHints[i]}</p>`:''}
     <h3>具体怎么做</h3><p>${annotated(idea)}</p>
-    <div class="example"><h4>看一个例子</h4><p>${example}</p></div>
+    <div class="example"><h4>${Object.hasOwn(realStudies,id)?'换成模拟数字试一试':'看一个例子'}</h4><p>${example}</p></div>
     ${original?stepExample(id):illustrate(id)}
     ${original?'':`<p class="caution"><strong>容易误判</strong>${item.caution}</p>`}
     <section class="topic-defense"><h3>方法辨析</h3><p>${firstRead[id].oral}</p><details><summary>核对推理</summary><p>${firstRead[id].criteria}</p></details></section>

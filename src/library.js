@@ -1,5 +1,10 @@
 const progressLabels=['未开始','学习中','已完成'];
-const libraryModes={categories:'技术分类',all:'全部课程',plan:'我的清单',recent:'学习记录'};
+const libraryModes={categories:'按问题找',all:'全部课程',plan:'我的清单',recent:'学习记录'};
+const shelfSections=[
+  ['先读图，再估算风险',['price','structure','volume','risk']],
+  ['用数字解释涨跌',['trend','momentum','volatility','flow']],
+  ['对照几种分析方法',['pattern','markets','schools','setups']]
+];
 let returnPosition=0,returnFocus='';
 const activeItem=()=>catalog[page==='study'?s.library.current:'l'+(currentLesson()+1)];
 const selectedCategory=()=>categories.find(c=>c.id===s.library.browse.category);
@@ -23,6 +28,11 @@ function filterIds(){
   const base=mode==='plan'?s.library.plan:mode==='recent'?startedIds():allIds,group=selectedCategory();
   const ids=base.filter(id=>(!group||catalog[id].category===group)&&
     (level===''||catalog[id].level===Number(level))&&(status===''||lessonStatus(id)===Number(status)));
+  const matches=glossaryMatches(q);
+  if(matches.length===2){
+    const topics=[...new Set(matches.flatMap(i=>searchIds(ids,words[i].name)))];
+    return mode==='plan'?ids.filter(id=>topics.includes(id)):topics;
+  }
   return searchIds(ids,q);
 }
 function openShelf(mode='categories',category='',q=''){
@@ -82,29 +92,41 @@ function library(){
   const {q}=s.library.browse;
   return `<section class="library">
     <div class="shelf-head">
-      <div class="shelf-title"><div class="title-line"><h1>交易技术课库</h1>${button('按问题选课'+icon('right'),'guide','','guide-open')}</div>
-        <div class="shelf-stats"><span>${categories.length} 个分类</span><span>${allIds.length} 节课</span><span>已完成 ${completed(allIds)} 课</span></div>
+      <div class="shelf-title">
+        <h1>按问题选课</h1>
+        <div class="shelf-stats">${allIds.length} 节课，按需选学${completed(allIds)?' · 已完成 '+completed(allIds)+' 课':''}</div>
       </div>
       <div class="shelf-search">
-        <label class="searchbox">${icon('search')}<input id="find" type="search" maxlength="100" aria-label="搜索课程、指标或流派" placeholder="搜索课程、指标或流派" value="${esc(q)}" autocomplete="off" spellcheck="false"></label>
-        <div class="shortcuts"><span>试试</span>${['EMA','VWAP','缠论','ETH/BTC'].map(t=>button(t,'shortcut',t)).join('')}</div>
+        <label class="searchbox">${icon('search')}<input id="find" type="search" maxlength="100" aria-label="搜索课程或术语" placeholder="输入问题、术语或课程名" value="${esc(q)}" autocomplete="off" spellcheck="false"></label>
+        <div class="shortcuts"><span>试试</span>${['裸 K','订单流','均线','ETH/BTC'].map(t=>button(t,'shortcut',t)).join('')}</div>
       </div>
     </div>
-    <div class="shelf-basics">${button(icon('start')+(s.start.at||learnedCount()?'继续入门 · '+basics[s.start.at].title:'刚接触交易？从一笔买卖开始')+icon('right'),'nav','start','link')}${dictionaryButton()}</div>
+    <div class="shelf-basics">${button(icon('start')+'第一次接触交易？从头学'+icon('right'),'nav','home','link')}<div class="row">${button('帮我搭配课程','guide','','guide-open')}${dictionaryButton()}</div></div>
     <div id="shelf-toolbar">${libraryTabs()}</div>
     <div id="shelf-content">${shelfContent()}</div>
-    <div class="system-banner"><div>${icon('course')}<div><h3>跟着系统课练习</h3><p>从读图到复盘，用 12 个阶段练习一套顺势回踩规则。与技术库共用 24 课的作业和进度。</p></div></div>
+    <div class="system-banner"><div>${icon('course')}<div><h3>想把学过的知识连起来？</h3><p>跟着系统课练习读图、写计划和检查结果。这里做过的同一份作业会保留。</p></div></div>
       ${button((gatesCount()||doneCount()||s.week?'继续系统课':'查看系统课')+icon('arrow'),'nav','course')}</div>
   </section>`;
 }
 function categoryTile(c){
   const count=completed(c.ids),total=c.ids.length;
-  return `<button type="button" data-cmd="category" data-x="${c.id}" class="tile tone-${c.index%4}">
-    <span class="tile-top"><span class="tile-count">${count?'完成 '+count+'/'+total:total+' 节课'}</span>${categoryArt(c.id)}</span>
-    <strong>${c.title}</strong><span class="tile-description">${c.goal}</span>
-    <span class="tile-foot"><span>${c.sample}</span>${icon(count===total?'check':'arrow')}</span>
+  return `<button type="button" data-cmd="category" data-x="${c.id}" class="tile">
+    <strong>${c.goal}</strong>
+    <span class="tile-description">${c.sample}</span>
+    <span class="tile-foot">${categoryArt(c.id)}<span>${c.title} · ${count?'已学完 '+count+'/'+total:total+' 课'}</span>${icon(count===total?'check':'right')}</span>
     ${count?`<span class="tile-progress" style="width:${count/total*100}%"></span>`:''}
   </button>`;
+}
+function shelfDefinition(query){
+  const linked=new Set();
+  return glossaryMatches(query).map(index=>{
+    const word=words[index];
+    const primer=wordPrimerLink(word.name);
+    const open=linked.has(primer)?'':primer;
+    linked.add(primer);
+    return `<div class="shelf-definition"><div><strong>${esc(word.name)}</strong>${esc(word.meaning)}</div>
+      <div class="row">${open}${button('看例子'+icon('right'),'dictionary',index,'link')}</div></div>`;
+  }).join('');
 }
 function filterSelect(field,name,options){
   const value=s.library.browse[field];
@@ -112,24 +134,28 @@ function filterSelect(field,name,options){
 }
 function shelfContent(){
   const {mode,q,level,status,category}=s.library.browse;
-  if(mode==='categories')return `<div class="tiles">${categories.map(categoryTile).join('')}</div>`;
+  if(mode==='categories')return shelfSections.map(([title,keys])=>
+    `<section class="shelf-group"><h2>${title}</h2><div class="tiles">${keys.map(key=>categoryTile(categories.find(c=>c.id===key))).join('')}</div></section>`
+  ).join('');
   const group=selectedCategory(),results=filterIds(),plan=mode==='plan',recent=mode==='recent';
+  const definition=shelfDefinition(q);
   const filtered=!!(q||level||status||category);
   const emptyPlan=plan&&!s.library.plan.length,emptyRecent=recent&&!startedIds().length;
   if(emptyPlan||emptyRecent)return `<div class="empty"><h2>${emptyPlan?'还没有选课':'还没有学习记录'}</h2><p>${emptyPlan?'打开感兴趣的课程，点「加入清单」，就能在这里跨分类排序。':'打开课程后，这里会按最近学习的顺序保留记录。'}</p>${button('去选课'+icon('arrow'),'shelf','categories','primary')}</div>`;
-  const heading=plan||recent?libraryModes[mode]:group?group.title:q?'搜索结果':'全部课程';
-  const intro=plan?'按自己的顺序选学。移出清单会保留作业和笔记。':recent?'最近打开的课排在前面，作业与自测自动保存。':group?group.goal:'输入多个关键词可组合查找，按空格分隔。';
+  const heading=plan||recent?libraryModes[mode]:group?group.goal:q?'搜索结果':'全部课程';
+  const intro=plan?'按自己的顺序选学。移出清单会保留作业和笔记。':recent?'最近打开的课排在前面，作业与自测自动保存。':group?annotated(group.sample,2):q?'':'输入多个关键词可组合查找，按空格分隔。';
   const list=results.map(id=>courseRow(id,plan&&!filtered)).join('');
   const found=mode==='all'&&!category&&!level&&!status?foundationMatches(q).slice(0,3):[];
-  const simpler=found.length?`<div class="found-basic"><strong>从基础学</strong>${found.map(i=>button(basics[i].title+icon('right'),'basic-open',i)).join('')}</div>`:'';
-  return `${simpler}<div class="listing"><div class="spread listing-title"><div>
-    <h2>${heading} <small role="status">${results.length} 课</small></h2><p>${intro}</p></div>
+  const simpler=found.length?`<div class="found-basic"><strong>基础课</strong>${found.map(i=>button(basics[i].title+icon('right'),'basic-open',i)).join('')}</div>`:'';
+  if(definition&&found.length&&!results.length)return definition+simpler+button('返回全部课程','shelf','all','link');
+  return `${definition}${simpler}<div class="listing"><div class="spread listing-title"><div class="listing-prompt">
+    <h2>${heading} <small role="status">${results.length} 课</small></h2>${intro?'<p>'+intro+'</p>':''}</div>
     <div class="filters">${filterSelect('category','全部分类',categories.map(c=>[c.id,c.title]))}
     ${filterSelect('level','难度',levels.map((v,i)=>[i,v]))}${filterSelect('status','进度',progressLabels.map((v,i)=>[i,v]))}
     ${filtered?button('清除筛选','shelf',mode,'link'):''}</div>
     </div>
     ${plan&&filtered?'<p class="tiny">清除筛选后可调整课程顺序。</p>':''}
-    ${list?'<div class="course-list">'+list+'</div>':`<div class="empty"><h3>${found.length?'这个问题可以先看上面的入门课':'没有匹配的课程'}</h3><p>换一个关键词，或者扩大查找范围。</p>${button('清除筛选','shelf',mode,'primary')}${q&&(group||plan||recent)?button('搜索整个技术库','global-search'):''}</div>`}
+    ${list?'<div class="course-list">'+list+'</div>':`<div class="empty"><h3>${found.length?'没有独立专题，可以先看上面的基础课':'没有匹配的课程'}</h3><p>换一个关键词，或者扩大查找范围。</p>${button('清除筛选','shelf',mode,'primary')}${q&&(group||plan||recent)?button('搜索整个技术库','global-search'):''}</div>`}
     </div>`;
 }
 function courseRow(id,allowSort){
@@ -138,7 +164,7 @@ function courseRow(id,allowSort){
   const sorting=allowSort?`<div class="sort-controls"><span>${pad(index+1)}</span><div>${move('raise','上移','up',!index)}${move('lower','下移','down',index===s.library.plan.length-1)}</div></div>`:'';
   return `<div class="course-row">${sorting}<button type="button" class="open-topic" data-cmd="study" data-x="${id}">
     <span class="row-copy"><span class="meta"><span>${item.category.title}</span> · ${levels[item.level]}${item.original?' · 系统课 '+(item.key+1):''}</span>
-    <strong>${item.title}</strong><span class="row-goal">${firstRead[id].question}</span></span>
+    <strong>${item.title}</strong><span class="row-goal">${esc(lessonStart[id])}</span></span>
     <span class="status status-${status}">${progressLabels[status]}</span>${icon('right')}</button>${planButton(id,true)}</div>`;
 }
 function updateShelf(){
@@ -181,7 +207,7 @@ function lessonNavigator(item){
 function study(){
   const item=catalog[s.library.current],{category}=item;
   const mode=s.library.browse.mode;
-  const label=mode==='plan'?'我的清单':mode==='recent'?'学习记录':s.library.browse.q?'搜索结果':mode==='categories'?'技术分类':'课程列表';
+  const label=mode==='plan'?'我的清单':mode==='recent'?'学习记录':s.library.browse.q?'搜索结果':mode==='categories'?'按问题找':'课程列表';
   return `<div class="spread breadcrumbs"><div class="row">${button(icon('back')+label,'back-shelf','','link')}<span class="divider">/</span>${button(category.title,'category',category.id,'link')}</div>${planButton(item.id)}</div>
     <div class="study-layout"><article>${lesson(item,true)}</article>
     <aside id="study-side" aria-label="本组和相关课程">${lessonNavigator(item)}</aside></div>`;

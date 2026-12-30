@@ -13,7 +13,13 @@ const url=require('node:url').pathToFileURL(path.resolve(__dirname,'..','index.h
     p.setDefaultTimeout(5000);
     const el=q=>p.locator(q),input=name=>el('[data-jh="'+name+'"]');
     const btn=(cmd,x)=>el('[data-cmd="'+cmd+'"]'+(x==null?'':'[data-x="'+x+'"]')+':visible').first();
-    const click=(cmd,x)=>btn(cmd,x).click(),hit=(cmd,x)=>click('jh-'+cmd,x);
+    const click=async(cmd,x)=>{
+      if(cmd==='nav'&&!['home','start','library','study'].includes(x)){
+        await p.locator('#nav [data-cmd=primer-menu]').click();
+        return p.locator('#course-menu [data-cmd=nav][data-x="'+x+'"]').click();
+      }
+      return btn(cmd,x).click();
+    },hit=(cmd,x)=>click('jh-'+cmd,x);
     const go=async h=>{await p.goto(url+'#'+h);await p.waitForFunction(hash=>location.hash==='#'+hash&&viewHash()===location.hash,h)};
     const fits=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,p.url());
     const shot=async n=>{if(process.argv[3])await p.screenshot({path:path.join(process.argv[3],n+'.png')})};

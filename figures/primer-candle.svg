@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412" role="img" aria-labelledby="title description" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="title">BTC/USDT 现货　·　每根 1 小时</title><desc id="description">30 根已结束的 K 线。首根开盘 65,241.08，末根最高 68,789.00，收盘 68,710.41。</desc>
+<rect x="0" y="0" width="960" height="412" fill="#fffefa" opacity="1"/>
+<text x="26" y="37" font-size="22" text-anchor="start" fill="#133e37" font-weight="650">BTC/USDT 现货　·　每根 1 小时</text>
+<text x="932" y="36" font-size="16" text-anchor="end" fill="#526962" font-weight="400">币安　·　截至 2024-03-05 15:00 UTC</text>
+<text x="28" y="66" font-size="15" text-anchor="start" fill="#526962" font-weight="400">绿涨　红跌　·　纵轴为每枚价格（USDT）</text>
+
+<path d="M28 90H598" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="none"/><text x="608" y="95" font-size="15" text-anchor="start" fill="#526962" font-weight="400">68,789.00</text>
+<path d="M28 215.00000000000043H598" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="none"/><text x="608" y="220.00000000000043" font-size="15" text-anchor="start" fill="#526962" font-weight="400">66,661.33</text>
+<path d="M28 340H598" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="none"/><text x="608" y="345" font-size="15" text-anchor="start" fill="#526962" font-weight="400">64,533.67</text>
+<path d="M37.5 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="37.5" y="390" font-size="14" text-anchor="start" fill="#526962" font-weight="400">03-04 09:00</text>
+<path d="M227.5 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="227.5" y="390" font-size="14" text-anchor="middle" fill="#526962" font-weight="400">03-04 19:00</text>
+<path d="M417.5 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="417.5" y="390" font-size="14" text-anchor="middle" fill="#526962" font-weight="400">03-05 05:00</text>
+<path d="M588.5 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="588.5" y="390" font-size="14" text-anchor="end" fill="#526962" font-weight="400">03-05 14:00</text>
+<path d="M37.5 279.9970155076104V334.59971377073" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="31.61" y="295.5486883508446" width="11.78" height="2.8910801277455676" fill="#088267" opacity="1"/>
+<path d="M56.5 294.3261039684349V328.84751593883425" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="50.61" y="295.5486883508446" width="11.78" height="13.048929225230495" fill="#d34c3c" opacity="1"/>
+<path d="M75.5 299.09071681867204V323.59527933203753" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="69.61" y="299.09071681867204" width="11.78" height="9.50690075740306" fill="#088267" opacity="1"/>
+<path d="M94.5 297.8945698688467V320.3193876855611" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="88.61" y="299.09130431717404" width="11.78" height="6.244521576469992" fill="#d34c3c" opacity="1"/>
+<path d="M113.5 274.64431665699243V310.2731633034333" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="107.61" y="305.33641339214563" width="11.78" height="1.65" fill="#d34c3c" opacity="1"/>
+<path d="M132.5 231.39972693069615V340" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="126.61" y="243.90052005367357" width="11.78" height="62.16850397031499" fill="#088267" opacity="1"/>
+<path d="M151.5 219.76138160847722V263.0670711789685" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="145.61" y="227.31896233664634" width="11.78" height="16.581557717027238" fill="#088267" opacity="1"/>
+<path d="M170.5 206.8534520236973V251.5438755631174" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="164.61" y="222.13898804558002" width="11.78" height="5.179974291066316" fill="#088267" opacity="1"/>
+<path d="M189.5 164.26039813598442V244.4398436783988" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="183.61" y="203.4024858236608" width="11.78" height="18.73650222191921" fill="#088267" opacity="1"/>
+<path d="M208.5 190.40349397109034V247.9783471552147" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="202.61" y="203.4024858236608" width="11.78" height="14.168701369811401" fill="#d34c3c" opacity="1"/>
+<path d="M227.5 168.66604940157399V235.01813020376758" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="221.61" y="171.29451769898014" width="11.78" height="46.27666949449207" fill="#088267" opacity="1"/>
+<path d="M246.5 149.86609734145176V191.4316163493783" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="240.61" y="170.00789597986503" width="11.78" height="1.65" fill="#088267" opacity="1"/>
+<path d="M265.5 157.23391605351426V209.45078290050392" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="259.61" y="170.00730848136345" width="11.78" height="1.65" fill="#d34c3c" opacity="1"/>
+<path d="M284.5 140.51782117955625V180.69331873203726" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="278.61" y="140.51840867805782" width="11.78" height="30.80019645949872" fill="#088267" opacity="1"/>
+<path d="M303.5 107.03745655448577V168.729499239777" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="297.61" y="121.91820610857405" width="11.78" height="18.599615070982196" fill="#088267" opacity="1"/>
+<path d="M322.5 110.28514827287185V149.99769700587294" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="316.61" y="121.91820610857405" width="11.78" height="12.437343284775295" fill="#d34c3c" opacity="1"/>
+<path d="M341.5 96.00423468920135V137.4640039667895" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="335.61" y="106.62385760916345" width="11.78" height="27.732279282687472" fill="#088267" opacity="1"/>
+<path d="M360.5 104.44776315820383V151.53753057929683" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="354.61" y="106.62327011066103" width="11.78" height="21.634044833185982" fill="#d34c3c" opacity="1"/>
+<path d="M379.5 123.23479025128466V163.6540996820459" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="373.61" y="128.257314943847" width="11.78" height="1.65" fill="#d34c3c" opacity="1"/>
+<path d="M398.5 113.76196440699113V207.71648732295742" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="392.61" y="129.6590863693299" width="11.78" height="46.281956981009614" fill="#d34c3c" opacity="1"/>
+<path d="M417.5 175.94045585183795V307.3744456951634" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="411.61" y="175.94045585183795" width="11.78" height="21.448982805093635" fill="#d34c3c" opacity="1"/>
+<path d="M436.5 167.77305167871836V217.17227571069685" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="430.61" y="178.25402495223616" width="11.78" height="19.134826206192997" fill="#088267" opacity="1"/>
+<path d="M455.5 174.8412461548223V247.9783471552147" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="449.61" y="178.25402495223616" width="11.78" height="67.98297664340973" fill="#d34c3c" opacity="1"/>
+<path d="M474.5 201.87616471577985V282.3381970375974" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="468.61" y="202.93189952365617" width="11.78" height="43.30510207198972" fill="#088267" opacity="1"/>
+<path d="M493.5 202.11527660604494V250.79833996423304" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="487.61" y="202.93189952365617" width="11.78" height="26.95795625721155" fill="#d34c3c" opacity="1"/>
+<path d="M512.5 186.29100445793858V229.89044327936932" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="506.61" y="206.25537854878507" width="11.78" height="23.635064730584247" fill="#088267" opacity="1"/>
+<path d="M531.5 201.23637884723385V225.06590558194068" fill="none" stroke="#d34c3c" stroke-width="1.55" stroke-dasharray="none"/><rect x="525.61" y="206.25537854878507" width="11.78" height="9.039839448409111" fill="#d34c3c" opacity="1"/>
+<path d="M550.5 175.92048090277342V219.6720818361914" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="544.61" y="176.00801817955366" width="11.78" height="39.28661231913813" fill="#088267" opacity="1"/>
+<path d="M569.5 134.8296606843651V176.75120378443006" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="563.61" y="149.8655098429502" width="11.78" height="26.14250833660347" fill="#088267" opacity="1"/>
+<path d="M588.5 90V180.76851854027768" fill="none" stroke="#088267" stroke-width="1.55" stroke-dasharray="none"/><rect x="582.61" y="94.61715072626546" width="11.78" height="55.2477716181823" fill="#088267" opacity="1"/>
+
+<rect x="696" y="58" width="244" height="298" fill="#edf5ef" opacity="1"/>
+<text x="717" y="87" font-size="17" text-anchor="start" fill="#133e37" font-weight="650">最右一根放大</text>
+<path d="M732 104V316" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="717" y="114.78387055016134" width="30" height="129.03733333333324" fill="#088267" opacity="1"/>
+<path d="M732 104L773 109H784" fill="none" stroke="#77958a" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="790" y="114" font-size="15" text-anchor="start" fill="#133e37" font-weight="400">最高</text>
+<text x="921" y="114" font-size="15" text-anchor="end" fill="#133e37" font-weight="600">68,789.00</text>
+<path d="M747 114.78387055016134L773 177H784" fill="none" stroke="#77958a" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="790" y="182" font-size="15" text-anchor="start" fill="#133e37" font-weight="400">收盘</text>
+<text x="921" y="182" font-size="15" text-anchor="end" fill="#133e37" font-weight="600">68,710.41</text>
+<path d="M747 243.82120388349458L773 245H784" fill="none" stroke="#77958a" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="790" y="250" font-size="15" text-anchor="start" fill="#133e37" font-weight="400">开盘</text>
+<text x="921" y="250" font-size="15" text-anchor="end" fill="#133e37" font-weight="600">67,770.02</text>
+<path d="M732 316L773 313H784" fill="none" stroke="#77958a" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="790" y="318" font-size="15" text-anchor="start" fill="#133e37" font-weight="400">最低</text>
+<text x="921" y="318" font-size="15" text-anchor="end" fill="#133e37" font-weight="600">67,244.00</text>
+</svg>

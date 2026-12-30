@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>看盘练习室 · 现货交易技术与历史研判</title>
+<title>看盘练习室 · 从零认识交易</title>
 <style>/*STYLE*/</style>
 </head>
 <body>
 <header><div class="wrap topbar">
-  <div class="brand"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#124e47"/><path d="M12 13v17m8-22v18m8-14v18" stroke="#edecd6" stroke-width="1.5"/><path d="M12 18v7m8-13v9m8-6v11" stroke="#f4c283" stroke-width="5"/></svg>
-    <div>看盘练习室<small>现货技术分析 · 历史研判</small></div></div>
+  <a class="brand" href="#home" aria-label="看盘练习室首页"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#124e47"/><path d="M12 13v17m8-22v18m8-14v18" stroke="#edecd6" stroke-width="1.5"/><path d="M12 18v7m8-13v9m8-6v11" stroke="#f4c283" stroke-width="5"/></svg>看盘练习室</a>
   <nav id="nav" aria-label="主菜单"></nav>
-  <div class="backup"><span id="storage"></span><button type="button" data-cmd="files">备份与导出</button></div>
+  <div class="backup"><button type="button" data-cmd="dictionary" aria-haspopup="dialog">查词</button><button type="button" data-cmd="files" aria-haspopup="dialog">学习记录</button></div>
 </div></header>
 <div id="warning" class="wrap error" hidden>浏览器存储不可用。关闭页面前请导出备份，下次手动载入。</div>
 <main id="main" class="wrap" tabindex="-1"></main>
+<dialog id="course-menu" aria-labelledby="menu-title"></dialog>
 <dialog id="guide" aria-labelledby="guide-title">
   <div class="spread"><h2 id="guide-title">按问题选课</h2><button data-cmd="close" type="button" aria-label="关闭选课指南">关闭</button></div>
   <p class="tiny">选一个问题查看相关课程。点课名直接学习，或勾选几节加入自己的清单。</p>
@@ -32,12 +32,13 @@
   </div>
   <div id="peek-view" hidden tabindex="0" aria-label="入门演示"></div>
 </dialog>
-<noscript>请启用 JavaScript，或打开同目录下的《从零开始》《技术课库》和《课程讲义》。</noscript>
+<noscript>请启用 JavaScript，或打开同目录下的《零基础入门》《从零开始》《技术课库》和《课程讲义》。</noscript>
 <footer class="wrap">本课程用于学习与纸面模拟。历史图采用 2024 年 Binance 现货归档，模拟练习另标。无实时行情或下单功能。练习结果不代表真实表现。</footer>
 <dialog id="files"><div class="spread"><h2>我的学习资料</h2><button type="button" data-cmd="close">关闭</button></div>
-  <p>记录保留在当前浏览器的本地存储中。更换浏览器、移动文件或清除缓存前，请先导出 JSON 备份。你可以随时备份。</p>
+  <p id="file-summary"></p><strong id="storage"></strong>
+  <p>更换浏览器、移动文件或清除缓存前，请先导出 JSON 备份。要继续学习，可从学习路线或全部课程进入。</p>
   <div class="row"><button type="button" data-cmd="backup" class="primary">导出 JSON 备份</button><button type="button" data-cmd="import">载入备份</button></div>
-  <p>学习报告包含交易基础自测与笔记、江河专项作业与盲练、综合实训、研判原文与修订、中途记录、样本笔记、学习清单、专题与系统课作业、读图原判、复盘、日志与手册。分享前请检查内容。未锁定的日志草稿只写入备份。</p>
+  <p>学习报告包括入门答题记录、课程作业、复盘和笔记。分享前请检查内容。未锁定的日志草稿只写入备份。</p>
   <button type="button" data-cmd="report">导出 Markdown 学习报告</button>
   <input type="file" hidden id="file" accept=".json,application/json">
 </dialog>

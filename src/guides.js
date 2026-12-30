@@ -1,13 +1,13 @@
 // A learner can take any subset of a suggested reading list. No entry has a prerequisite.
 const pathways=[
-  ['direction','怎样看出趋势变了？','从确认拐点到识别反例，分清趋势、震荡和证据不足。','l4 l5 trendline dow adx'],
-  ['tools','图上这么多指标，先看哪个？','各选一种均线、动量、波动和成交量工具，比较它们使用的数据。','ma ema macd boll vwap'],
-  ['entry','除了顺势回踩，还能怎么练？','比较四种观察方法，给每种方法写一个不再适用的条件。','box revert breakout l16'],
-  ['flow','放量却不涨，发生了什么？','从普通量柱到主动成交差，逐步补足数据。','l10 l11 profile delta absorb'],
-  ['methods','同一张图，各流派怎么看？','先用同一段行情比较解释，再选感兴趣的流派细读。','lenses wyckoff chan wave smc'],
-  ['pairs','BTC 涨了，ETH 会跟吗？','分开计算价格比、同期强弱、相关程度与错位后的表现。','ratio relative align corr beta lag'],
-  ['practice','怎样知道自己判断得好不好？','先锁定判断，再看后续。将一次模拟的结果和执行质量分开复核。','l1 l21 l22 l23 expectancy drawdown'],
-  ['risk','模拟之前要算哪些风险？','先看价格和成交差异，再练预算、数量、共同承压和退出。','bookdepth slippage l3 l19 l20 l18']
+  ['direction','只看 K 线，能看出什么？','先认出一根 K 线的高低，再看一段价格在哪里转头、往哪边走。这就是从裸 K 开始读图。','pin l7 l4 l5 l6'],
+  ['tools','图上的线是怎样算出来的？','从最简单的平均价开始，再看怎样比较涨跌速度、起伏幅度和实际成交价。','ma ema macd boll vwap'],
+  ['entry','价格涨过前高后，要等什么？','比较价格来回走、回到平均价、超过前高和涨后回落这四种情况。','box revert breakout l16'],
+  ['flow','订单流比 K 线多告诉我什么？','先看等成交的报价，再核对每笔成交由谁主动接受报价。最后比较，成交很多时价格一定会走远吗？','bookdepth l2 l10 delta absorb'],
+  ['methods','同一张图，大家怎么看？','先看不同流派怎样解释同一次涨跌，再挑感兴趣的方法细读。','lenses wyckoff chan wave smc'],
+  ['pairs','比特币涨了，以太币会跟吗？','先比较同一时间的涨跌，再检查“一起涨”和“隔一段时间再涨”各有多少次。','ratio relative align corr beta lag'],
+  ['practice','怎样检查自己的判断？','先遮住后面的图，把判断写下来。看完结果，再检查判断的依据和自己有没有照计划做。','l1 l21 l22 l23 expectancy drawdown'],
+  ['risk','买错了，可能损失多少？','从单价和成交数量算起，再检查两笔买卖同时亏损时是否超出预算。','bookdepth slippage l3 l19 l20 l18']
 ].map(([id,title,goal,entries])=>({id,title,goal,ids:entries.split(' ')}));
 
 // The system assignments remain unchanged. These prompts give independent readers a starting point.

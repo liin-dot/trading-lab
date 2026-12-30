@@ -13,7 +13,13 @@ const file=pathToFileURL(path.join(__dirname,'../index.html')).href;
     p.on('request',r=>{if(/^https?:/.test(r.url()))outbound.push(r.url())});
     p.on('dialog',d=>d.accept());
     const loc=(cmd,x)=>p.locator('[data-cmd="'+cmd+'"]'+(x==null?'':'[data-x="'+x+'"]'));
-    const click=(cmd,x)=>loc(cmd,x).filter({visible:true}).first().click();
+    const click=async(cmd,x)=>{
+      if(cmd==='nav'&&!['home','start','library','study'].includes(x)){
+        await p.locator('#nav [data-cmd=primer-menu]').click();
+        return p.locator('#course-menu [data-cmd=nav][data-x="'+x+'"]').click();
+      }
+      return loc(cmd,x).filter({visible:true}).first().click();
+    };
     const captured=async name=>{if(process.argv[3])await p.screenshot({path:path.join(process.argv[3],name+'.png')})};
     const notes=k=>p.locator('textarea[data-bind="notes"][data-id="'+k+'"]');
     const query=q=>p.locator('#find').fill(q);
@@ -34,7 +40,7 @@ const file=pathToFileURL(path.join(__dirname,'../index.html')).href;
       await p.locator('#file').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
       await p.locator('#files').waitFor({state:'hidden'});
     }
-    await p.goto(file);await p.locator('.start-lesson').waitFor();await click('nav','library');
+    await p.goto(file);await p.locator('.pr-home').waitFor();await click('nav','library');
     await p.locator('.tile').first().waitFor();
     assert.equal(await p.locator('.tile').count(),12);
     assert.match(await p.locator('.shelf-head').innerText(),/84 节课/);

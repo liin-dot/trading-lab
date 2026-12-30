@@ -1,6 +1,7 @@
 // Store only view coordinates in browser history. Notes and grades always come from the current data.
 let usingHistory=!!window.history?.pushState;
 function viewHash(){
+  if(page==='primer')return '#primer/'+s.primer.at;
   if(page==='jianghe')return jhHash(s.jh);
   if(page==='workshop')return '#workshop/'+(s.workshop.step+1);
   if(page==='start')return '#start/'+(s.start.at+1);
@@ -18,7 +19,7 @@ function viewHash(){
 function recordView(push=false){
   if(!usingHistory)return;
   const {theme,variant,mode,symbol,horizon,thin}=s.field;
-  const state={labView:true,view:page,jhView:jhCoordinates(s.jh),workshopStep:s.workshop.step,basicIndex:s.start.at,studyView:{theme,variant,mode,symbol,horizon,thin},browse:{...s.library.browse},returnToStudy:s.library.returnToStudy,
+  const state={labView:true,view:page,primerIndex:s.primer.at,jhView:jhCoordinates(s.jh),workshopStep:s.workshop.step,basicIndex:s.start.at,studyView:{theme,variant,mode,symbol,horizon,thin},browse:{...s.library.browse},returnToStudy:s.library.returnToStudy,
     current:s.library.current,week:s.week,tab:s.tab,caseId:s.caseId,four,scroll:window.scrollY};
   try{
     if(push&&location.hash!==viewHash())history.pushState(state,'',viewHash());
@@ -49,6 +50,7 @@ function useLocation(state){
       const valid=readBackup(JSON.stringify({...empty(),view,week,tab,caseId,field:['field','sample','seminar'].includes(view)?{...emptyField(),...studyView}:emptyField(),
         library:{...emptyLibrary(),current,browse,returnToStudy}}));
       page=resumeView(valid);
+      if(page==='primer'&&validPrimerIndex(state.primerIndex))s.primer.at=state.primerIndex;
       if(page==='workshop'&&Number.isInteger(state.workshopStep)&&workshopSteps[state.workshopStep])s.workshop.step=state.workshopStep;
       if(['start','screen'].includes(page)&&Number.isInteger(state.basicIndex)&&basics[state.basicIndex])s.start.at=state.basicIndex;
       Object.assign(s,{week,tab,caseId});Object.assign(s.library,{current,browse,returnToStudy});
@@ -57,7 +59,12 @@ function useLocation(state){
     }catch{/* Fall back to the publicly readable hash below. */}
   }
   const [type,key,panel]=location.hash.slice(1).split('/');
-  if(type==='jianghe'){
+  if(type==='home'||type==='primer'){
+    page='home';
+    if(type==='primer'&&validPrimerIndex(Number(key))){
+      page='primer';s.primer.at=Number(key);
+    }
+  }else if(type==='jianghe'){
     page='jianghe';jhLocation(s.jh,key,panel);jhPoint=0;
   }else if(type==='workshop'){
     page='workshop';if(/^[1-5]$/.test(key))s.workshop.step=Number(key)-1;
@@ -93,7 +100,9 @@ function startReader(){
   if(!usingHistory)return;
   history.scrollRestoration='manual';
   window.addEventListener('popstate',event=>{
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close());
     useLocation(event.state);render();
     window.scrollTo(0,event.state?.scroll||0);
+    if(!event.state?.labView||location.hash!==viewHash())recordView();
   });
 }

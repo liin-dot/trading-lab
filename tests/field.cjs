@@ -16,7 +16,13 @@ const file=pathToFileURL(path.resolve(process.env.LAB_FILE||path.join(__dirname,
     p.setDefaultTimeout(5000);
     const el=sel=>p.locator(sel),txt=sel=>el(sel).innerText();
     const button=(cmd,x)=>el('[data-cmd="'+cmd+'"]'+(x!=null?'[data-x="'+x+'"]':'')+':visible').first();
-    const hit=(cmd,x)=>button(cmd,x).click();
+    const hit=async(cmd,x)=>{
+      if(cmd==='nav'&&!['home','start','library','study'].includes(x)){
+        await p.locator('#nav [data-cmd=primer-menu]').click();
+        return p.locator('#course-menu [data-cmd=nav][data-x="'+x+'"]').click();
+      }
+      return button(cmd,x).click();
+    };
     const fill=(key,value)=>el('[data-case-field="'+key+'"]').fill(value);
     const choose=(key,i)=>el('[data-case-field="'+key+'"][value="'+i+'"]').check();
     const shot=async(name)=>{if(process.argv[3])await p.screenshot({path:path.join(process.argv[3],name+'.png')})};

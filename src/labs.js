@@ -59,7 +59,7 @@ function candleChart(rows,band){
   }).join('');
   const labels=[high,low].map(n=>`<path d="M30 ${y(n)}H392" class="gridline"/><text x="417" y="${y(n)+4}">${n}</text>`).join('');
   return labChart('模拟 K 线，每根依次为开高低收。'+rows.map(r=>r.join('、')).join('。'),area+labels+glyphs)+
-    '<div class="candle-key">横轴为柱号，纵轴为模拟价格。红实心为涨，绿空心为跌，灰线为开收相同。</div>';
+    '<div class="candle-key">横轴为柱号，纵轴为模拟价格。绿实心为涨，红空心为跌，灰线为开收相同。</div>';
 }
 function barChart(values,names){
   const max=Math.max(1,...values.map(Math.abs)),hasNegative=values.some(v=>v<0);

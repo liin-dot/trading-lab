@@ -3,13 +3,13 @@ const read=name=>fs.readFileSync(path.join(__dirname,'src',name),'utf8');
 const write=(name,t)=>fs.writeFileSync(path.join(__dirname,name),t);
 const data=['course','lessons','system','cases','references','topics-price','topics-indicators',
   'topics-volume','topics-methods','topics-schools','topics-pairs','topics-application','catalog','guides',
-  'basics','basics-tools','basics-judgment','solutions','introductions','words','basic-activities'].map(n=>read(n+'.js')).join('\n');
+  'basics','basics-tools','basics-judgment','solutions','introductions','words','basic-activities','primer-lessons'].map(n=>read(n+'.js')).join('\n');
 const labFiles=['labs','labs-indicators','labs-price','labs-volume','labs-review'];
 const examples=labFiles.map(n=>read(n+'.js')).join('\n');
 const jianghe=require('./tools/jianghe-sources.cjs');
-const app=jianghe.source+'\n'+['market','history','field-studies','field-answers','marking','diagnosis','field','comparison','seminar','workshop',
+const app=jianghe.source+'\n'+['market','history','real-studies','field-studies','field-answers','marking','diagnosis','field','comparison','seminar','workshop',
   'jianghe-lessons','jianghe','jianghe-ui','jianghe-study','jianghe-actions',
-  'app','chart','notebook','art',...labFiles,'library','basics-graphics','field-examples','start','dictionary','activities','step-examples','screen','navigation','actions'].map(n=>read(n+'.js')).join('\n');
+  'primer','primer-demos','primer-chart','primer-practice','app','chart','notebook','art',...labFiles,'library','basics-graphics','field-examples','start','dictionary','activities','step-examples','screen','navigation','actions'].map(n=>read(n+'.js')).join('\n');
 const code="'use strict';\n"+data+'\n'+app;
 new vm.Script(code);
 const {stages,lessons,forward,sources,fields,sets,labels,practice,candles,groupFour,topics,levels,categories,allIds,catalog,relatedIds,searchIds}=
@@ -109,9 +109,23 @@ assert.equal(candles(10)[19].o,101.6);
 assert.equal(groupFour(candles(8))[3].c,104);
 assert(!code.includes('</script>'));
 const preview=vm.runInNewContext(code.slice(0,code.lastIndexOf('startReader();'))+
-  '\n;({jhLessons,jhPractice,jhWalkNotes,jhCases,jhTests,jhStudyDefs,jhStats,jhDefault,stepExamples,firstExperiment,stepExample,screenData,screenTimes,walkthrough,starter,active:s,studyThemes,studyCases,caseObservation,caseSolution,casePrompt,caseDebriefs,studyResult,studyCounts,answerString,resultSentence,hTime,hDate,hm,marketData,foundationCases,foundationSeries,studyChart,studyDescription,casePanel,comparisonPanel,seminars,stratifiedStudy,seminarArithmetic,seminarSummary,seminarAnswer,layerDescription,spreadNote,seminarPct,weightingSource,firstConditions,emptyWorkshop,workshopSteps,workshopRules,workshopIntro,workshopSizing,workshopKey,workshopTasks,workshopLedger,workshopPage,observationAt,annotatedPapers})',{
+  '\n;({realStudies,realExample,realFigure,primerLessons,primerStages,primerPicks,primerPickResult,primerReadSeries,primerSeries,primerAssets,primerLesson,wordPrimers,firstGuide,lessonStart,hMA,histSeries,march5,basics,references,jhLessons,jhPractice,jhWalkNotes,jhCases,jhTests,jhStudyDefs,jhStats,jhDefault,stepExamples,firstExperiment,stepExample,screenData,screenTimes,walkthrough,starter,active:s,studyThemes,studyCases,caseObservation,caseSolution,casePrompt,caseDebriefs,studyResult,studyCounts,answerString,resultSentence,hTime,hDate,hm,marketData,foundationCases,foundationSeries,studyChart,studyDescription,casePanel,comparisonPanel,seminars,stratifiedStudy,seminarArithmetic,seminarSummary,seminarAnswer,layerDescription,spreadNote,seminarPct,weightingSource,firstConditions,emptyWorkshop,workshopSteps,workshopRules,workshopIntro,workshopSizing,workshopKey,workshopTasks,workshopLedger,workshopPage,observationAt,annotatedPapers})',{
     window:{addEventListener(){}},document:{addEventListener(){},getElementById(){return {}}}
   });
+for(const id of Object.keys(preview.realStudies)){
+  assert(catalog[id]&&!/NaN|undefined|Infinity/.test(preview.realExample(id)+preview.realFigure(id,true)),id);
+}
+assert.equal(preview.primerLessons.length,12);
+assert.equal(preview.primerStages.length*3,preview.primerLessons.length);
+assert.equal(new Set(preview.primerLessons.map(l=>l.id)).size,preview.primerLessons.length);
+for(const [i,l] of preview.primerLessons.entries()){
+  assert(l.title&&l.idea&&l.short&&l.note&&l.action&&l.test&&basicAt(l.basic)>=0,l.id);
+  assert(l.options.length===3&&l.options[l.correct]&&l.feedback.length===3&&l.feedback.every(Boolean),l.id);
+  assert(l.refs.split(' ').every(k=>references[k]?.[1].startsWith('https://')),l.id);
+  preview.active.primer.at=i+1;
+  assert(!/NaN|undefined|Infinity/.test(preview.primerLesson()),l.id);
+}
+assert(allIds.every(id=>preview.lessonStart[id]),'Missing plain-language introduction');
 assert.equal(Object.keys(preview.stepExamples).length,lessons.length);
 for(const [i,b] of basics.entries()){
   preview.active.start.at=i;
@@ -140,11 +154,14 @@ for(const c of categories){
 for(const [i,l] of preview.jhLessons.entries()){
   assert(l.refs.length&&l.refs.every(k=>jianghe.docs[k])&&preview.jhPractice[i].answer&&preview.jhWalkNotes[i],l.title);
 }
+fs.mkdirSync(path.join(__dirname,'figures'),{recursive:true});
+write('零基础入门.md',require('./tools/print-primer.cjs')(preview,write));
 write('江河专项.md',require('./tools/print-jianghe.cjs')(preview,jianghe));
-write('index.html',read('template.html').replace('/*STYLE*/',()=>['style','library','labs','start','dictionary','activities','screen','history','field','jianghe'].map(name=>read(name+'.css')).join('\n')).replace('/*SCRIPT*/',()=>code));
+write('index.html',read('template.html').replace('/*STYLE*/',()=>['style','library','labs','start','dictionary','activities','screen','history','field','jianghe','primer-chart','primer'].map(name=>read(name+'.css')).join('\n')).replace('/*SCRIPT*/',()=>code));
 function printIntro(id){
   const {foundation,question,explanation}=firstRead[id],i=basicAt(foundation);
-  return `**${question}**\n\n${explanation}\n\n[基础案例 · ${basics[i].title}](从零开始.md#start-${i+1}) · [查看演示](index.html#start/${i+1})\n\n`;
+  const see=preview.realStudies[id]?'[在真实 K 线上看标注](index.html#topic/'+id+')　'+preview.realStudies[id][2]+'\n\n':'';
+  return `${preview.lessonStart[id]}\n\n${see}**${question}**\n\n${explanation}\n\n[基础案例 · ${basics[i].title}](从零开始.md#start-${i+1}) · [查看演示](index.html#start/${i+1})\n\n`;
 }
 function printDefense(id){
   const topic=firstRead[id],theme=catalog[id].category.id;
@@ -194,7 +211,9 @@ function paperDemo(b){
 }
 const introMD=`# 看盘练习室 · 交易基础与现货案例
 
-BTC 收盘比过去 24 小时最高价高 23.61 USDT，已经足够确认一种突破定义。下一小时会怎样、能否按看到的价格成交，还需要什么证据？从这个问题出发，学习辨别价格、数量、成交条件与风险。
+第一次接触交易，先看 [零基础入门](零基础入门.md)。学完 12 节入门课后，从这里继续。
+
+还记得入门第 9 课吗？比特币收盘超过旧高 23.61 USDT。接下来会发生什么？分步查看后面的交易记录，再用这些案例练习看价格、分清成交条件和估算风险。
 
 [打开互动课程](index.html#start/1) · [综合实训](#workshop) · [历史研判与讲评](历史研判.md) · [数据来源](行情来源.md) · [术语](交易小词典.md) · [自由选课](技术课库.md) · [学习说明](README.md)
 
@@ -210,6 +229,8 @@ const chaptersMD=basics.map((b,n)=>{
   return heading+`<a id="start-${n+1}"></a>
 
 ### 第 ${n+1} 课　${b.question}
+
+${preview.firstGuide[b.id][1]}
 
 ${b.plain}
 
@@ -287,12 +308,13 @@ function paperWorkshop(p){
         '\n\n<details><summary>核对依据与计算</summary>\n\n'+(keys[i]?keys[i]+'\n\n':'')+p.workshopKey(w)+'\n\n</details>\n\n';
     }).join('')+'---\n\n';
 }
-write('从零开始.md',introMD+chaptersMD+paperWorkshop(preview)+'接下来可以[按问题选课](技术课库.md)，或[进入读图练习](index.html#chart/A)。\n');
+write('从零开始.md',introMD+chaptersMD+paperWorkshop(preview)+'接下来可以[进入系统课](课程讲义.md)，或[按问题选学技术](技术课库.md)。\n');
 require('./tools/print-history.cjs')({preview,categories,write});
-write('交易小词典.md',`# 看盘练习室 · 交易小词典\n\n${words.length} 个基础词，按入门课次序编排。按 Ctrl + F 搜索中文或缩写。点课名查看历史行情或模拟账单。\n\n[入门讲义](从零开始.md) · [技术库](技术课库.md) · [打开互动课本](index.html#start/1)\n\n`+
+write('交易小词典.md',`# 看盘练习室 · 交易小词典\n\n${words.length} 个基础词，按基础案例的章节编排。按 Ctrl + F 搜索中文或缩写。点课名查看历史行情或模拟账单。\n\n[从头学](零基础入门.md) · [基础案例](从零开始.md) · [技术库](技术课库.md) · [打开互动课本](index.html#home)\n\n`+
   firstSteps.map(([title],i)=>'## '+(i+1)+'　'+title+'\n\n'+words.filter(w=>basics[basicAt(w.lesson)].chapter===i).map(w=>{
-    const n=basicAt(w.lesson);
-    return `### ${w.name}\n\n${w.meaning}\n\n**举个例子**　${w.example}\n\n${w.aliases.length?'相关说法　'+w.aliases.join(' · ')+'\n\n':''}[第 ${n+1} 课 · ${basics[n].title}](index.html#start/${n+1}) · [定义及资料来源](从零开始.md#start-${n+1})`;
+    const n=basicAt(w.lesson),route=preview.wordPrimers.get(w.name);
+    const quick=route?'[入门第 '+route[0]+' 课 · '+route[1]+'](零基础入门.md#primer-'+route[0]+') · ':'';
+    return `### ${w.name}\n\n${w.meaning}\n\n**举个例子**　${w.example}\n\n${w.aliases.length?'相关说法　'+w.aliases.join(' · ')+'\n\n':''}${quick}[基础案例第 ${n+1} 课 · ${basics[n].title}](index.html#start/${n+1}) · [定义及资料来源](从零开始.md#start-${n+1})`;
   }).join('\n\n')+'\n\n').join(''));
 const lessonsMD=lessons.map(([t,aim,idea,example,task,hand,q,choices,a,why,refs],i)=>{
  const w=Math.floor(i/3),st=stages[w];
@@ -302,7 +324,7 @@ const lessonsMD=lessons.map(([t,aim,idea,example,task,hand,q,choices,a,why,refs]
 }).join('');
 const intro=`# 系统课 · 从读图到个人交易规则
 
-第一次接触交易，可以先试[交易基础与现货案例](从零开始.md)，也可以直接选下面的问题。遇到不懂的词，打开[交易小词典](交易小词典.md)。全程只做手工观察和模拟。完成课程的标志是能在行情展开前写下可执行的条件，并用有时间顺序的记录接受复核。课程不评价你是否适合实盘。
+第一次接触交易，可以先看[零基础入门](零基础入门.md)，再练[交易基础与现货案例](从零开始.md)。也可以直接选下面的问题。遇到不懂的词，打开[交易小词典](交易小词典.md)。全程只做手工观察和模拟。完成课程的标志是能在行情展开前写下可执行的条件，并用有时间顺序的记录接受复核。课程不评价你是否适合实盘。
 
 [按技术分类自由选学](技术课库.md) · [进入互动课本](index.html) · [学习说明](README.md) · [作业模板](learning/作业模板.md)
 
@@ -338,11 +360,13 @@ const guide=`# 看盘练习室 · 交易技术课库
 
 共 ${categories.length} 类、${allIds.length} 课。任选一个问题开始，直接做练习或对照不同方法。无需按顺序过关。${topicIds.length} 课为独立专题，另有 ${lessons.length} 课与[系统课](课程讲义.md)共用。学过的课在互动课本内仅计一次。
 
-[20 节交易基础课](从零开始.md) · [交易小词典](交易小词典.md) · [打开互动课本](index.html#library/categories) · [学习说明](README.md) · [练习表](learning/作业模板.md)
+[12 节零基础入门](零基础入门.md) · [20 节基础案例](从零开始.md) · [交易小词典](交易小词典.md) · [打开互动课本](index.html#library/categories) · [学习说明](README.md) · [练习表](learning/作业模板.md)
 
 独立例题使用模拟数值。标明日期的历史研判来自 [2024 年现货归档](行情来源.md)。术语采用各课说明的口径，外部资料用于核对定义与对比不同实现。各种方法均需验证，示例不提供交易信号或收益保证。
 
 ## 按问题选课
+
+先看价格怎么走，叫裸 K。想知道最近几次平均收在哪里，学均线。想区分买方和卖方谁在主动成交，了解订单流。可以在 [入门第 11 课](index.html#primer/11) 用同一段真实行情比较三种方法。
 
 ${pathways.map(p=>`**${p.title}**　${p.goal}\n\n${p.ids.map(id=>`[${catalog[id].title}](#topic-${id})`).join(' · ')}`).join('\n\n')}
 
@@ -397,4 +421,4 @@ ${'ABC'[t.correct]}　${t.why}
   }).join('');
 }).join('');
 write('技术课库.md',guide+topicMD);
-console.log(`Verified ${basics.length} foundational lessons, ${activities.length} applied tasks, ${words.length} definitions, ${categories.length} categories, ${allIds.length} illustrated lessons (${topicIds.length} independent + ${lessons.length} shared), 12 stages and 18 replay cases.`);
+console.log(`Verified ${preview.primerLessons.length} beginner lessons, ${basics.length} foundational lessons, ${activities.length} applied tasks, ${words.length} definitions, ${categories.length} categories, ${allIds.length} illustrated lessons (${topicIds.length} independent + ${lessons.length} shared), 12 stages and 18 replay cases.`);

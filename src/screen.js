@@ -10,7 +10,7 @@ const screenTimes=[...sampleTape.map(row=>row[0]),'13:00'];
 const walkthrough=[
   'ETH/USDT 报价以每 ETH 多少 USDT 计。第一笔成交价为 2,000，数量为 0.5 ETH，成交额为 1,000 USDT。',
   '第二笔多成交 0.25 个。最新价变成 2,040，比上一小时收盘多 40。40 除以 2,000 就是 2%。看最右边的柱，它从 2,000 开始，暂时向上长。',
-  '第三笔成交在 1,980，低于第一笔的 2,000。最右一根换成了绿色空心，细线顶端仍然保留着先前的 2,040。先前看见的红色还会变。',
+  '第三笔成交在 1,980，低于第一笔的 2,000。最右一根换成了红色空心，细线顶端仍然保留着先前的 2,040。先前看见的绿色还会变。',
   '第四笔成交了 1 个，最新价回到 2,020。把四笔的数量加起来，共 2 个 ETH。这一小时还差 5 分钟才结束，暂时不知道 2,020 会不会成为收盘价。',
   '最后 5 分钟没有新成交。现在才能写下这根完整小时线的收盘价 2,020。和上一小时收盘的 2,000 相比涨了 1%。这里算的是这一小时的变化，别的行情页还可能显示过去 24 小时的变化。'
 ];
@@ -47,12 +47,12 @@ function screenPlot(data){
 }
 function screenReader(){
   return `<section class="screen-page">
-    <div class="spread screen-return">${button(icon('back')+'返回入门第 '+(s.start.at+1)+' 课','nav','start','link')}${dictionaryButton()}</div>
+    <div class="spread screen-return">${button(icon('back')+'返回基础案例第 '+(s.start.at+1)+' 课','nav','start','link')}${dictionaryButton()}</div>
     <div class="screen-hero"><span class="stage-name">看盘演示　·　仅用模拟数据</span><h1>把一笔买卖放到行情图上</h1>
     <p>想象同一个摊位，一小时里陆续有人买卖。选一个时刻，图上只显示当时已经知道的数字。先看最新价，再看最右边浅色区域里那根柱。</p></div>
     <div class="screen-steps" role="group" aria-label="模拟时钟，协调世界时">${screenTimes.map((time,i)=>`<button type="button" data-cmd="screen-time" data-x="${i}" aria-pressed="${i===s.start.clock}"><small>${i<4?'第 '+(i+1)+' 笔':'收盘'}</small>${time}</button>`).join('')}</div>
     <div id="screen-data">${screenDetail()}</div>
-    <div class="screen-foot">${button('返回入门课','nav','start')}${button('接着练 · 一笔现货买卖'+icon('arrow'),'screen-work','','primary')}</div>
+    <div class="screen-foot">${button('返回基础案例','nav','start')}${button('接着练 · 一笔现货买卖'+icon('arrow'),'screen-work','','primary')}</div>
     <p class="tiny">演示时间用 UTC。屏幕没有买卖功能。图中的价格、成交和报价均为虚构，买卖报价采用简化假设。<a href="${references.spot[1]}" target="_blank" rel="noreferrer">核对现货数据字段 ↗</a></p>
   </section>`;
 }

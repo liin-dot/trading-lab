@@ -11,12 +11,18 @@ const file=pathToFileURL(path.join(__dirname,'../index.html')).href;
     p.setDefaultTimeout(3500);
     p.on('pageerror',err=>{errors.push(err);console.error(err)});
     p.on('dialog',async dialog=>dialog.accept());
-    const click=async(cmd,x)=>p.locator('[data-cmd="'+cmd+'"]'+(x==null?'':'[data-x="'+x+'"]')+':visible').first().click();
+    const click=async(cmd,x)=>{
+      if(cmd==='nav'&&!['home','start','library','study'].includes(x)){
+        await p.locator('#nav [data-cmd=primer-menu]').click();
+        return p.locator('#course-menu [data-cmd=nav][data-x="'+x+'"]').click();
+      }
+      return p.locator('[data-cmd="'+cmd+'"]'+(x==null?'':'[data-x="'+x+'"]')+':visible').first().click();
+    };
     const input=(g,id)=>p.locator('[data-bind="'+g+'"][data-id="'+id+'"]');
     const capture=async name=>{if(process.argv[3])await p.screenshot({path:path.join(process.argv[3],name+'.png')})};
     const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Page overflow');
     await p.goto(file);await p.waitForSelector('h1');await fits();await capture('first-visit');
-    assert.match(await p.locator('h1').innerText(),/突破已经发生/);
+    assert.match(await p.locator('h1').innerText(),/交易到底在买卖什么/);
     await click('nav','library');await fits();await capture('library');
     assert.equal(await p.locator('.tile').count(),12);
     await click('nav','course');await fits();await capture('course');

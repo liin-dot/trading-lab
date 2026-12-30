@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412" role="img" aria-labelledby="title description" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<title id="title">BTC/USDT 现货　·　每根 1 小时</title><desc id="description">16 根已结束的 K 线。首根开盘 67,929.12，末根最高 68,789.00，收盘 68,710.41。</desc>
+<rect x="0" y="0" width="960" height="412" fill="#fffefa" opacity="1"/>
+<text x="26" y="37" font-size="22" text-anchor="start" fill="#133e37" font-weight="650">BTC/USDT 现货　·　每根 1 小时</text>
+<text x="932" y="36" font-size="16" text-anchor="end" fill="#526962" font-weight="400">币安　·　截至 2024-03-05 15:00 UTC</text>
+<text x="28" y="66" font-size="15" text-anchor="start" fill="#526962" font-weight="400">绿涨　红跌　·　纵轴为每枚价格（USDT）</text>
+<text x="846" y="66" font-size="15" text-anchor="end" fill="#2a63a5" font-weight="400">蓝线为最近三次收盘的平均值</text>
+<path d="M28 90H850" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="none"/><text x="860" y="95" font-size="15" text-anchor="start" fill="#526962" font-weight="400">68,789.00</text>
+<path d="M28 215H850" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="none"/><text x="860" y="220" font-size="15" text-anchor="start" fill="#526962" font-weight="400">66,939.00</text>
+<path d="M28 340H850" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="none"/><text x="860" y="345" font-size="15" text-anchor="start" fill="#526962" font-weight="400">65,089.00</text>
+<path d="M53.6875 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="53.6875" y="390" font-size="14" text-anchor="start" fill="#526962" font-weight="400">03-04 23:00</text>
+<path d="M310.5625 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="310.5625" y="390" font-size="14" text-anchor="middle" fill="#526962" font-weight="400">03-05 04:00</text>
+<path d="M567.4375 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="567.4375" y="390" font-size="14" text-anchor="middle" fill="#526962" font-weight="400">03-05 09:00</text>
+<path d="M824.3125 90V364" fill="none" stroke="#e0e9e3" stroke-width="1" stroke-dasharray="4 4"/><text x="824.3125" y="390" font-size="14" text-anchor="end" fill="#526962" font-weight="400">03-05 14:00</text>
+<path d="M53.6875 109.59459459459458V180.54594594594607" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="38.6875" y="126.70878378378333" width="30" height="21.391216216216975" fill="#088267" opacity="1"/>
+<path d="M105.0625 113.32972972972965V159.00270270270306" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="90.0625" y="126.70878378378333" width="30" height="14.304054054054859" fill="#d34c3c" opacity="1"/>
+<path d="M156.4375 96.90540540540522V144.58783783783744" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="141.4375" y="109.11891891891935" width="30" height="31.894594594594167" fill="#088267" opacity="1"/>
+<path d="M207.8125 106.61621621621609V160.77364864864848" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="192.8125" y="109.11824324324306" width="30" height="24.88108108108142" fill="#d34c3c" opacity="1"/>
+<path d="M259.1875 128.22297297297277V174.70878378378393" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="244.1875" y="133.99932432432448" width="30" height="1.65" fill="#d34c3c" opacity="1"/>
+<path d="M310.5625 117.3283783783788V225.3844594594596" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="295.5625" y="135.61148648648668" width="30" height="53.228378378378295" fill="#d34c3c" opacity="1"/>
+<path d="M361.9375 188.83918918918965V340" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="346.9375" y="188.83918918918965" width="30" height="24.668243243243012" fill="#d34c3c" opacity="1"/>
+<path d="M413.3125 179.44594594594616V236.25945945945944" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="398.3125" y="191.4999999999998" width="30" height="22.006756756756573" fill="#088267" opacity="1"/>
+<path d="M464.6875 187.57500000000005V271.68918918918916" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="449.6875" y="191.4999999999998" width="30" height="78.1864864864867" fill="#d34c3c" opacity="1"/>
+<path d="M516.0625 218.6675675675675V311.206081081081" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="501.0625" y="219.88175675675677" width="30" height="49.80472972972973" fill="#088267" opacity="1"/>
+<path d="M567.4375 218.94256756756795V274.93243243243245" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="552.4375" y="219.88175675675677" width="30" height="31.00405405405408" fill="#d34c3c" opacity="1"/>
+<path d="M618.8125 200.74324324324326V250.88648648648615" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="603.8125" y="223.70405405405452" width="30" height="27.182432432431625" fill="#088267" opacity="1"/>
+<path d="M670.1875 217.93175675675673V245.33783783783784" fill="none" stroke="#d34c3c" stroke-width="2" stroke-dasharray="none"/><rect x="655.1875" y="223.70405405405452" width="30" height="10.396621621621307" fill="#d34c3c" opacity="1"/>
+<path d="M721.5625 188.81621621621593V239.1344594594596" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="706.5625" y="188.916891891892" width="30" height="45.18310810810755" fill="#088267" opacity="1"/>
+<path d="M772.9375 141.55810810810794V189.7716216216213" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="757.9375" y="158.85067567567603" width="30" height="30.066216216215963" fill="#088267" opacity="1"/>
+<path d="M824.3125 90V194.39189189189187" fill="none" stroke="#088267" stroke-width="2" stroke-dasharray="none"/><rect x="809.3125" y="95.31013513513489" width="30" height="63.539864864864825" fill="#088267" opacity="1"/>
+
+<path d="M53.6875 152.77747747747796 L105.0625 138.6074324324324 L156.4375 125.61351351351362 L207.8125 128.04369369369434 L259.1875 126.24346846846862 L310.5625 152.81711711711782 L361.9375 179.31981981981988 L413.3125 197.94909909909913 L464.6875 224.89797297297235 L516.0625 227.02274774774736 L567.4375 246.8180180180177 L618.8125 231.4905405405404 L670.1875 236.23018018018007 L721.5625 215.57387387387377 L772.9375 193.9560810810813 L824.3125 147.69256756756798" fill="none" stroke="#2a63a5" stroke-width="2.4" stroke-dasharray="none"/>
+</svg>

@@ -14,7 +14,7 @@ function chart(){
     </details>
     <div id="graph"></div>
     <label class="ranger"><span>检查单根柱</span><input type="range" min="0" value="0" id="bar"></label>
-    <p class="tiny">红色实心为涨，绿色空心为跌。下方为模拟成交量。${area?`浅橙区域为 ${area[0]}～${area[1]}。`:''}从 00:00 UTC 开始，横轴为柱号。${four?'只合并完整的四小时。':'点击 K 线或拖动滑块查看四价。'}</p>
+    <p class="tiny">绿色实心为涨，红色空心为跌。下方为模拟成交量。${area?`浅橙区域为 ${area[0]}～${area[1]}。`:''}从 00:00 UTC 开始，横轴为柱号。${four?'只合并完整的四小时。':'点击 K 线或拖动滑块查看四价。'}</p>
     <div class="spread strip"><span>已揭晓 ${d.revealed} / 4 根 1H</span>${done?'<b class="pass">已结束</b>':button('下一根 1H '+icon('arrow'),'reveal','','primary')}</div>
     ${d.at&&!done?'<p class="tiny">推进一根小时线。4H 视图仅在凑满四根后变化，可切回 1H 查看细节。</p>':''}</section>
     <section class="sheet"><span class="eyebrow ink">${d.past.length?'重复训练 '+d.past.length:'首次训练'}</span><h2>${d.at?'已锁定的判断':'事前判断'}</h2>
@@ -47,7 +47,7 @@ function draw(){
   if(d.revealed&&!four)svg+=`<path d="M${x(17.5)} 2V${volBase}" stroke="#906034" stroke-dasharray="3 3"/>`;
   svg+=`<rect x="${x(bar)-dx*.48}" y="3" width="${dx*.96}" height="${volBase-3}" rx="3" fill="#2c5e55" opacity=".075"/>`;
   r.forEach(({o,h,l,c,v},k)=>{
-    const color=c>=o?'#be4a35':'#08776b',bh=Math.max(1.4,Math.abs(y(o)-y(c))),vh=v/vmax*49;
+    const color=c===o?'#637271':c>o?'#0b8469':'#d34c3c',bh=Math.max(1.4,Math.abs(y(o)-y(c))),vh=v/vmax*49;
     svg+=`<g stroke="${color}" stroke-width="1.4"><path d="M${x(k)} ${y(h)}V${y(l)}"/><rect x="${x(k)-bw/2}" y="${y(Math.max(o,c))}" width="${bw}" height="${bh}" fill="${c>=o?color:'#fff'}"/></g>
     <rect x="${x(k)-bw/2}" width="${bw}" y="${volBase-vh}" height="${vh}" fill="${color}" opacity=".45"/>`;
     if(dx>24||k%Math.ceil(25/dx)===0)svg+=`<text x="${x(k)}" y="${H-6}" text-anchor="middle">${k+1}</text>`;

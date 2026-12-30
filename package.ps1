@@ -1,11 +1,16 @@
 # PowerShell 7. Build *only* the named course files, with UTF-8 entry names and portable ZIP paths.
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-foreach ($check in 'build.cjs','tests/content.cjs','tests/foundation.cjs','tests/history.cjs','tests/handouts.cjs','tests/jianghe.cjs') {
+foreach ($check in 'build.cjs','tests/primer.cjs','tests/content.cjs','tests/foundation.cjs','tests/history.cjs','tests/handouts.cjs','tests/jianghe.cjs') {
     & node (Join-Path $root $check)
     if ($LASTEXITCODE -ne 0) { throw "Failed $check" }
 }
 $files = @(
+    '零基础入门.md','tools/print-primer.cjs','tests/primer.cjs','tests/primer-ui.cjs',
+    'figures/primer-candle.svg','figures/primer-time.svg','figures/primer-trend.svg',
+    'figures/primer-volume.svg','figures/primer-methods.svg','figures/primer-read.svg',
+    'src/primer.js','src/primer.css','src/primer-lessons.js','src/primer-demos.js','src/primer-practice.js',
+    'src/primer-chart.js','src/primer-chart.css','src/real-studies.js',
     '江河专项.md','tools/jianghe-sources.cjs','tools/jianghe-coach.cjs','tools/print-jianghe.cjs',
     'tests/jianghe.cjs','tests/jianghe-ui.cjs','src/jianghe.css','src/jianghe.js','src/jianghe-lessons.js',
     'src/jianghe-actions.js','src/jianghe-ui.js','src/jianghe-study.js',
@@ -38,7 +43,7 @@ foreach ($file in $files) {
     $item = Get-Item -LiteralPath (Join-Path $root $file) -Force
     if ($item.PSIsContainer -or $item.LinkType) { throw "Expected a regular file for $file" }
 }
-$out = Join-Path $root '看盘练习室-江河专项版.zip'
+$out = Join-Path $root '看盘练习室-从零入门版.zip'
 $temp = [IO.MemoryStream]::new()
 try {
     $zip = [IO.Compression.ZipArchive]::new($temp, [IO.Compression.ZipArchiveMode]::Create, $true, [Text.Encoding]::UTF8)

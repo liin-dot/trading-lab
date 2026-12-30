@@ -14,7 +14,9 @@ const okHtml=(html,label)=>{
   for(const [,n] of html.matchAll(/\b(?:width|height)="(-?\d+(?:\.\d+)?)"/g))assert(+n>=0,label);
 };
 assert.equal(basics.length,20);assert.equal(activities.length,12);
-assert.equal(words.length,125);assert.equal(Object.keys(firstRead).length,84);
+assert(words.length>=140);
+for(const name of ['裸 K','订单流','交易品种','合约','现货','报价'])assert(words.some(w=>w.name===name),name);
+assert.equal(Object.keys(firstRead).length,84);
 assert.equal((firstNavigation().match(/data-cmd="basic-open"/g)||[]).length,20);
 assert.equal(new Set(basics.map(b=>b.question)).size,20);
 assert.deepEqual(Array.from(basics,b=>b.chapter),Array.from({length:20},(_,i)=>Math.floor(i/4)));
