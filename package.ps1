@@ -1,11 +1,13 @@
 # PowerShell 7. Build *only* the named course files, with UTF-8 entry names and portable ZIP paths.
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-foreach ($check in 'build.cjs','tests/primer.cjs','tests/content.cjs','tests/foundation.cjs','tests/history.cjs','tests/handouts.cjs','tests/jianghe.cjs') {
+foreach ($check in 'build.cjs','tests/primer.cjs','tests/content.cjs','tests/foundation.cjs','tests/history.cjs','tests/handouts.cjs','tests/jianghe.cjs','tests/conditions.cjs') {
     & node (Join-Path $root $check)
     if ($LASTEXITCODE -ne 0) { throw "Failed $check" }
 }
 $files = @(
+    '条件论.md','figures/conditions-eth.svg','tools/print-conditions.cjs','tests/conditions.cjs','tests/conditions-ui.cjs',
+    'src/conditions.js','src/conditions-ui.js','src/conditions-actions.js','src/conditions.css',
     '零基础入门.md','tools/print-primer.cjs','tests/primer.cjs','tests/primer-ui.cjs',
     'figures/primer-candle.svg','figures/primer-time.svg','figures/primer-trend.svg',
     'figures/primer-volume.svg','figures/primer-methods.svg','figures/primer-read.svg',
@@ -43,7 +45,7 @@ foreach ($file in $files) {
     $item = Get-Item -LiteralPath (Join-Path $root $file) -Force
     if ($item.PSIsContainer -or $item.LinkType) { throw "Expected a regular file for $file" }
 }
-$out = Join-Path $root '看盘练习室-从零入门版.zip'
+$out = Join-Path $root '看盘练习室-条件论版.zip'
 $temp = [IO.MemoryStream]::new()
 try {
     $zip = [IO.Compression.ZipArchive]::new($temp, [IO.Compression.ZipArchiveMode]::Create, $true, [Text.Encoding]::UTF8)

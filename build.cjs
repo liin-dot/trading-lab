@@ -8,7 +8,7 @@ const labFiles=['labs','labs-indicators','labs-price','labs-volume','labs-review
 const examples=labFiles.map(n=>read(n+'.js')).join('\n');
 const jianghe=require('./tools/jianghe-sources.cjs');
 const app=jianghe.source+'\n'+['market','history','real-studies','field-studies','field-answers','marking','diagnosis','field','comparison','seminar','workshop',
-  'jianghe-lessons','jianghe','jianghe-ui','jianghe-study','jianghe-actions',
+  'jianghe-lessons','conditions','jianghe','jianghe-ui','jianghe-study','jianghe-actions','conditions-ui','conditions-actions',
   'primer','primer-demos','primer-chart','primer-practice','app','chart','notebook','art',...labFiles,'library','basics-graphics','field-examples','start','dictionary','activities','step-examples','screen','navigation','actions'].map(n=>read(n+'.js')).join('\n');
 const code="'use strict';\n"+data+'\n'+app;
 new vm.Script(code);
@@ -109,7 +109,8 @@ assert.equal(candles(10)[19].o,101.6);
 assert.equal(groupFour(candles(8))[3].c,104);
 assert(!code.includes('</script>'));
 const preview=vm.runInNewContext(code.slice(0,code.lastIndexOf('startReader();'))+
-  '\n;({realStudies,realExample,realFigure,primerLessons,primerStages,primerPicks,primerPickResult,primerReadSeries,primerSeries,primerAssets,primerLesson,wordPrimers,firstGuide,lessonStart,hMA,histSeries,march5,basics,references,jhLessons,jhPractice,jhWalkNotes,jhCases,jhTests,jhStudyDefs,jhStats,jhDefault,stepExamples,firstExperiment,stepExample,screenData,screenTimes,walkthrough,starter,active:s,studyThemes,studyCases,caseObservation,caseSolution,casePrompt,caseDebriefs,studyResult,studyCounts,answerString,resultSentence,hTime,hDate,hm,marketData,foundationCases,foundationSeries,studyChart,studyDescription,casePanel,comparisonPanel,seminars,stratifiedStudy,seminarArithmetic,seminarSummary,seminarAnswer,layerDescription,spreadNote,seminarPct,weightingSource,firstConditions,emptyWorkshop,workshopSteps,workshopRules,workshopIntro,workshopSizing,workshopKey,workshopTasks,workshopLedger,workshopPage,observationAt,annotatedPapers})',{
+  '\n;const conditions={cnSteps,cnRoles,cnLayers,cnIntro,cnSourceNote,cnLogic,cnRhythm,cnContrast,cnSequence,cnManagement,cnRules,cnTags,cnLimits,cnExit,cnCost,cnSelection,cnStatsNote,cnBias,cnPaper,cnExpected,cnSandboxIntro,cnSandboxTags,cnSandbox,cnQuestions,cnFields,cnRefs,cnCases,cnChoices,cnExample,cnSetup,cnExampleSteps,cnInterpret,cnGroups,cnStats,cnSplit,cnTradeText,cnPage,cnGroupLabels,cnTwoMarkets,cnTakeaway,cnRuleExample,cnTransfer,cnStretch};'+
+  '\n;({conditions,cnMatches,realStudies,realExample,realFigure,primerLessons,primerStages,primerPicks,primerPickResult,primerReadSeries,primerSeries,primerAssets,primerLesson,wordPrimers,firstGuide,lessonStart,hMA,histSeries,march5,basics,references,jhLessons,jhPractice,jhWalkNotes,jhCases,jhTests,jhStudyDefs,jhStats,jhDefault,stepExamples,firstExperiment,stepExample,screenData,screenTimes,walkthrough,starter,active:s,studyThemes,studyCases,caseObservation,caseSolution,casePrompt,caseDebriefs,studyResult,studyCounts,answerString,resultSentence,hTime,hDate,hm,marketData,foundationCases,foundationSeries,studyChart,studyDescription,casePanel,comparisonPanel,seminars,stratifiedStudy,seminarArithmetic,seminarSummary,seminarAnswer,layerDescription,spreadNote,seminarPct,weightingSource,firstConditions,emptyWorkshop,workshopSteps,workshopRules,workshopIntro,workshopSizing,workshopKey,workshopTasks,workshopLedger,workshopPage,observationAt,annotatedPapers})',{
     window:{addEventListener(){}},document:{addEventListener(){},getElementById(){return {}}}
   });
 for(const id of Object.keys(preview.realStudies)){
@@ -157,7 +158,8 @@ for(const [i,l] of preview.jhLessons.entries()){
 fs.mkdirSync(path.join(__dirname,'figures'),{recursive:true});
 write('零基础入门.md',require('./tools/print-primer.cjs')(preview,write));
 write('江河专项.md',require('./tools/print-jianghe.cjs')(preview,jianghe));
-write('index.html',read('template.html').replace('/*STYLE*/',()=>['style','library','labs','start','dictionary','activities','screen','history','field','jianghe','primer-chart','primer'].map(name=>read(name+'.css')).join('\n')).replace('/*SCRIPT*/',()=>code));
+write('条件论.md',require('./tools/print-conditions.cjs')(preview,jianghe,write));
+write('index.html',read('template.html').replace('/*STYLE*/',()=>['style','library','labs','start','dictionary','activities','screen','history','field','jianghe','primer-chart','primer','conditions'].map(name=>read(name+'.css')).join('\n')).replace('/*SCRIPT*/',()=>code));
 function printIntro(id){
   const {foundation,question,explanation}=firstRead[id],i=basicAt(foundation);
   const see=preview.realStudies[id]?'[在真实 K 线上看标注](index.html#topic/'+id+')　'+preview.realStudies[id][2]+'\n\n':'';
@@ -313,7 +315,7 @@ require('./tools/print-history.cjs')({preview,categories,write});
 write('交易小词典.md',`# 看盘练习室 · 交易小词典\n\n${words.length} 个基础词，按基础案例的章节编排。按 Ctrl + F 搜索中文或缩写。点课名查看历史行情或模拟账单。\n\n[从头学](零基础入门.md) · [基础案例](从零开始.md) · [技术库](技术课库.md) · [打开互动课本](index.html#home)\n\n`+
   firstSteps.map(([title],i)=>'## '+(i+1)+'　'+title+'\n\n'+words.filter(w=>basics[basicAt(w.lesson)].chapter===i).map(w=>{
     const n=basicAt(w.lesson),route=preview.wordPrimers.get(w.name);
-    const quick=route?'[入门第 '+route[0]+' 课 · '+route[1]+'](零基础入门.md#primer-'+route[0]+') · ':'';
+    const quick=route?'[入门第 '+route[0]+' 课 · '+route[1]+'](零基础入门.md#primer-'+route[0]+') · ':preview.cnMatches(w.name)?'[条件论 · 裸 K 教学](条件论.md) · ':'';
     return `### ${w.name}\n\n${w.meaning}\n\n**举个例子**　${w.example}\n\n${w.aliases.length?'相关说法　'+w.aliases.join(' · ')+'\n\n':''}${quick}[基础案例第 ${n+1} 课 · ${basics[n].title}](index.html#start/${n+1}) · [定义及资料来源](从零开始.md#start-${n+1})`;
   }).join('\n\n')+'\n\n').join(''));
 const lessonsMD=lessons.map(([t,aim,idea,example,task,hand,q,choices,a,why,refs],i)=>{
@@ -329,6 +331,8 @@ const intro=`# 系统课 · 从读图到个人交易规则
 [按技术分类自由选学](技术课库.md) · [进入互动课本](index.html) · [学习说明](README.md) · [作业模板](learning/作业模板.md)
 
 本文是可选的系统课，围绕顺势回踩展开。技术库与这条路线共用下列 24 课，在互动课本里任一入口完成即可。
+
+写规则时，可配合[条件论专项讲义](条件论.md)。先用裸 K 区分必要、触发、加分和否决条件，再用[七项草稿](index.html#jianghe/conditions/4)写出自己的模拟规则。
 
 ## 自主学习方式
 
@@ -365,6 +369,8 @@ const guide=`# 看盘练习室 · 交易技术课库
 独立例题使用模拟数值。标明日期的历史研判来自 [2024 年现货归档](行情来源.md)。术语采用各课说明的口径，外部资料用于核对定义与对比不同实现。各种方法均需验证，示例不提供交易信号或收益保证。
 
 ## 按问题选课
+
+**看涨之后还要等什么？**　选读[条件论 · 江河裸 K](条件论.md)，或直接[逐根判断一次回踩](index.html#jianghe/conditions/2)。此专项单独保存练习记录。
 
 先看价格怎么走，叫裸 K。想知道最近几次平均收在哪里，学均线。想区分买方和卖方谁在主动成交，了解订单流。可以在 [入门第 11 课](index.html#primer/11) 用同一段真实行情比较三种方法。
 

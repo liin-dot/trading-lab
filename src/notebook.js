@@ -7,7 +7,7 @@ function book(){
     <section class="sheet"><h2>版本记录</h2>
     ${s.history.length?s.history.map((b,i)=>`<details><summary>v${i+1} · ${esc(b.at)}</summary><div class="frozen">${esc(bookText(b))}</div>${button('复制此版本','copyver',i)}</details>`).reverse().join(''):'<p>完成八项规则后冻结 v1，前向模拟时按版本复核。此处尚无快照。</p>'}
     <div class="example"><h4>用反例检验</h4><p>价格刚好碰到边界算不算？这一小时还没收完呢？下一次有空看图已经过期怎么办？两个读者若给出不同处理，先补齐规则。</p></div>
-    <h3>需要参考时</h3><div class="row">${button('第 6 阶段 · 模型','week',5)}${button('第 7 阶段 · 风控','week',6)}</div>
+    <h3>需要参考时</h3><div class="row">${button('第 6 阶段 · 模型','week',5)}${button('第 7 阶段 · 风控','week',6)}${cnLink('条件论 · 写我的规则',3)}</div>
     <p class="tiny">范例只作练习，未验证盈利能力。请勿填入任何账号、密钥或个人资金信息。</p></section></div>`
 }
 function selectDraft(k,t,options,def){

@@ -25,6 +25,8 @@ function jhLessonText(j,k){
 }
 function jhReport(){
   const j=s.jh,parts=[];
+  const conditions=cnReport(j.conditions);
+  if(conditions)parts.push(conditions);
   for(const k of jhLessons.keys())if(j.notes[k]||j.answers[k]||k===10&&String(j.calc)!==String(jhDefault().calc))parts.push(jhLessonText(j,k));
   for(const [id,r] of Object.entries(j.records))parts.push(jhCaseText(+id,r));
   for(const [key,note] of Object.entries(j.memos))if(note){

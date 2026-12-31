@@ -89,6 +89,7 @@ function readBackup(raw,onStartup=false){
   if(b.workshop===undefined)b.workshop=emptyWorkshop();
   validateWorkshop(b.workshop);
   if(b.jh===undefined)b.jh=jhDefault();
+  if(obj(b.jh)&&b.jh.conditions===undefined)b.jh.conditions=cnDefault();
   jhValidate(b.jh);
   if(b.field===undefined)b.field=emptyField();
   validateField(b.field);
@@ -178,6 +179,7 @@ function lesson(item=catalog['l'+(currentLesson()+1)],standalone=false){
     ${original?'':`<p class="caution"><strong>容易误判</strong>${item.caution}</p>`}
     <section class="topic-defense"><h3>方法辨析</h3><p>${firstRead[id].oral}</p><details><summary>核对推理</summary><p>${firstRead[id].criteria}</p></details></section>
     ${studyLink(id)}
+    ${['l16','l17','l18'].includes(id)?cnLink('条件论 · 用裸 K 写一套回踩规则'):''}
     <h3>动手练习</h3><p>${task}</p>
     ${original?`<div class="row">${[...practice[i]].map((c,j)=>button(icon('chart')+'读图 '+c,'case',labels.indexOf(c),j?'':'primary')).join('')}${i>=15?button('写入手册','nav','book'):''}</div>
     <details><summary>如何练习和续学</summary><p>可以先读示例，也可以直接做题。看图时先写判断，再揭晓走势。随时可以暂停，回来后接着写草稿或复盘。想检查是否掌握，就换一张没看过的图独立重做，找一个反例。</p></details>`:

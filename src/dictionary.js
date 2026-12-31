@@ -82,6 +82,7 @@ function introduction(id){
     </div>`;
 }
 function suggestedWords(){
+  if(page==='jianghe'&&s.jh.mode==='conditions')return ['条件论','必要条件','充分条件','触发','加分条件','否决条件','强弱强'].map(name=>exactWordIndex(glossaryKey(name)));
   if(page==='primer'){
     const names=wordPrimerGroups[s.primer.at-1][2];
     return names.map(name=>exactWordIndex(glossaryKey(name))).filter(n=>n>=0).slice(0,7);
@@ -130,7 +131,7 @@ function findWords(q){
   const card=i=>{
     const w=words[i],n=basicIndex(w.lesson);
     return `<div class="definition"><h3>${esc(w.name)}</h3><p>${esc(w.meaning)}</p><p class="word-example">${esc(w.example)}</p>
-      <div class="row">${wordPrimerLink(w.name)}${button('看演示 · '+basics[n].title+icon('right'),'peek',n,'link')}</div></div>`;
+      <div class="row">${wordPrimerLink(w.name)}${cnMatches(w.name)?cnLink('条件论 · 裸 K 教学',0):''}${button('看演示 · '+basics[n].title+icon('right'),'peek',n,'link')}</div></div>`;
   };
   const group=key?rows:[...featured,...rows.filter(i=>!featured.includes(i))];
   const lessonCards=topics.map(id=>{

@@ -98,7 +98,7 @@ function library(){
       </div>
       <div class="shelf-search">
         <label class="searchbox">${icon('search')}<input id="find" type="search" maxlength="100" aria-label="搜索课程或术语" placeholder="输入问题、术语或课程名" value="${esc(q)}" autocomplete="off" spellcheck="false"></label>
-        <div class="shortcuts"><span>试试</span>${['裸 K','订单流','均线','ETH/BTC'].map(t=>button(t,'shortcut',t)).join('')}</div>
+        <div class="shortcuts"><span>试试</span>${['裸 K','条件论','订单流','均线','ETH/BTC'].map(t=>button(t,'shortcut',t)).join('')}</div>
       </div>
     </div>
     <div class="shelf-basics">${button(icon('start')+'第一次接触交易？从头学'+icon('right'),'nav','home','link')}<div class="row">${button('帮我搭配课程','guide','','guide-open')}${dictionaryButton()}</div></div>
@@ -138,7 +138,8 @@ function shelfContent(){
     `<section class="shelf-group"><h2>${title}</h2><div class="tiles">${keys.map(key=>categoryTile(categories.find(c=>c.id===key))).join('')}</div></section>`
   ).join('');
   const group=selectedCategory(),results=filterIds(),plan=mode==='plan',recent=mode==='recent';
-  const definition=shelfDefinition(q);
+  const hasConditions=mode==='all'&&!category&&!level&&!status&&cnMatches(q);
+  const definition=(hasConditions?`<div class="shelf-definition"><div><strong>江河专项 · 条件论</strong>用裸 K 练习等待、触发和撤销，再检查加分项是否有用。</div><div class="row">${cnLink('进入条件论',0)}${cnLink('逐根盲练',1)}</div></div>`:'')+shelfDefinition(q);
   const filtered=!!(q||level||status||category);
   const emptyPlan=plan&&!s.library.plan.length,emptyRecent=recent&&!startedIds().length;
   if(emptyPlan||emptyRecent)return `<div class="empty"><h2>${emptyPlan?'还没有选课':'还没有学习记录'}</h2><p>${emptyPlan?'打开感兴趣的课程，点「加入清单」，就能在这里跨分类排序。':'打开课程后，这里会按最近学习的顺序保留记录。'}</p>${button('去选课'+icon('arrow'),'shelf','categories','primary')}</div>`;
@@ -147,7 +148,7 @@ function shelfContent(){
   const list=results.map(id=>courseRow(id,plan&&!filtered)).join('');
   const found=mode==='all'&&!category&&!level&&!status?foundationMatches(q).slice(0,3):[];
   const simpler=found.length?`<div class="found-basic"><strong>基础课</strong>${found.map(i=>button(basics[i].title+icon('right'),'basic-open',i)).join('')}</div>`:'';
-  if(definition&&found.length&&!results.length)return definition+simpler+button('返回全部课程','shelf','all','link');
+  if(definition&&(found.length||hasConditions)&&!results.length)return definition+simpler+button('返回全部课程','shelf','all','link');
   return `${definition}${simpler}<div class="listing"><div class="spread listing-title"><div class="listing-prompt">
     <h2>${heading} <small role="status">${results.length} 课</small></h2>${intro?'<p>'+intro+'</p>':''}</div>
     <div class="filters">${filterSelect('category','全部分类',categories.map(c=>[c.id,c.title]))}

@@ -54,7 +54,7 @@ function renderReaderHeader(tab){
   byId('nav').querySelector('[data-cmd=primer-menu]').setAttribute('aria-haspopup','dialog');
   byId('nav').querySelector('.active')?.setAttribute('aria-current','page');
   byId('main').className='wrap reader-'+page;
-  const title=page==='primer'?primerLessons[s.primer.at-1].title:readerSections.find(([id])=>id===now)?.[1];
+  const title=page==='jianghe'&&s.jh.mode==='conditions'?'条件论 · '+cnSteps[s.jh.conditions.step]:page==='primer'?primerLessons[s.primer.at-1].title:readerSections.find(([id])=>id===now)?.[1];
   document.title=(title||'从零认识交易')+' · 看盘练习室';
 }
 function primerMenu(){
@@ -62,7 +62,8 @@ function primerMenu(){
     button(icon(symbol)+'<span><b>'+label+'</b><small>'+help+'</small></span>'+icon('right'),'nav',id)).join('')}</div>`;
   const dlg=byId('course-menu');
   dlg.innerHTML=`<div class="spread"><h2 id="menu-title">全部课程与练习</h2>${button(icon('close')+'关闭','close','','link')}</div>`+
-    group('从这里开始',0,3)+group('动手练习',3,7)+group('深入学习',7,9)+group('学习工具',9,11);
+    group('从这里开始',0,3)+group('动手练习',3,7)+group('深入学习',7,9)+
+    '<div class="pr-links cn-menu">'+button(icon('jianghe')+'<span><b>条件论 · 江河裸 K</b><small>分清必要和加分条件，逐根练习触发与撤销</small></span>'+icon('right'),'cn-open')+'</div>'+group('学习工具',9,11);
   dlg.showModal();
 }
 function primerCover(){

@@ -3,6 +3,7 @@
 交易研习-*.json
 交易研习-*.md
 江河专项-*.csv
+条件论-*.csv
 
 # Generated packages and test artifacts
 /market/

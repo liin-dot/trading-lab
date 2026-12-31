@@ -7,9 +7,9 @@ const jhFacts=(row,k)=>['A','B','C'][k]+' '+hm(row[k===1?1:2]);
 function jhPage(){
   const j=s.jh,mode=j.mode,progress=Object.entries(j.answers).filter(([i,a])=>a[1]===jhLessons[i].correct).length;
   return `<div class="jh">
-    <div class="jh-header spread"><div><h1>江河裸 K 专项</h1><small>自测通过 ${progress} / 12　·　已揭晓 ${Object.values(j.records).filter(r=>r.shown===4).length} / ${jhCases.length} 题</small></div>
-    <div class="row jh-tabs">${jhModes.map((m,i)=>jhSwitch(['十二章','结构盲练','样本检验','知识库'][i],'mode',m,m===mode)).join('')}</div></div>
-    ${{lesson:jhLessonView,blind:jhBlind,sample:jhSample,cards:jhDocs}[mode](j)}
+    <div class="jh-header spread"><div><h1>江河裸 K 专项</h1><small>${mode==='conditions'?'条件论　·　'+cnProgress(j.conditions):'自测通过 '+progress+' / 12　·　已揭晓 '+Object.values(j.records).filter(r=>r.shown===4).length+' / '+jhCases.length+' 题'}</small></div>
+    <div class="row jh-tabs">${jhModes.map((m,i)=>jhSwitch(['十二章','条件论','结构盲练','样本检验','知识库'][i],'mode',m,m===mode)).join('')}</div></div>
+    ${{lesson:jhLessonView,conditions:cnPage,blind:jhBlind,sample:jhSample,cards:jhDocs}[mode](j)}
     <div class="jh-credit">原作　交易员江河　 · 　整理　Trader_TX　 · 　本站改编为现货练习，非官方课程。示例规则和模拟结果不代表实盘表现。<br>
       <a target="_blank" rel="noopener noreferrer" href="https://github.com/caszas/trader-jianghe-trading-system/tree/${jhSource.rev}">资料来源 · ${jhSource.rev.slice(0,7)}</a>　<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0 · 署名及非商业使用</a>　${jhBtn('离线许可','card','LICENSE')}</div>
     </div>`;
@@ -25,6 +25,7 @@ function jhCalc(j){
 }
 function jhLessonView(j){
   const k=j.lesson,c=jhLessons[k],a=j.answers[k],ex=jhPractice[k];
+  const step={0:0,7:1,9:1,10:3,11:2}[k];
   return `<div class="jh-split">
     <div class="jh-index"><label>专项章节<select aria-label="专项章节" data-jh="lesson">${jhLessons.map((l,i)=>`<option value="${i}" ${k===i?'selected':''}>${i+1}　${l.title}</option>`).join('')}</select></label>
     <div>${jhLessons.map((l,i)=>jhSwitch(pad(i+1)+'　'+l.title+(j.answers[i]?.[1]===l.correct?' ✓':''),'lesson',i,i===k)).join('')}</div></div>
@@ -32,7 +33,7 @@ function jhLessonView(j){
     <small>第 ${k+1} 章　/　${c.title}</small><h2>${c.question}</h2><p>${c.idea}</p>
     ${jhWalk(k)}
     <h3>回看这段行情</h3><p>${jhWalkNotes[k]}</p>
-    <div class="row">${k===4||k===6?jhBtn('同一时刻的原研判','structure'):''}${jhBtn('延伸检验 · '+jhTests[ex.test],'test',ex.test)}</div>
+    <div class="row">${k===4||k===6?jhBtn('同一时刻的原研判','structure'):''}${jhBtn('延伸检验 · '+jhTests[ex.test],'test',ex.test)}${step===undefined?'':cnLink('条件论 · '+cnSteps[step],step)}</div>
     <p class="tiny">资料对读　下列条目保留江河发言转写和 Trader_TX 的解读。上面的教学示例、价格分界和检验参数由本项目编写。</p>
     <div class="row">${c.refs.map(jhLink).join('')}</div></section>
     ${k===10?jhCalc(j):''}
@@ -40,7 +41,7 @@ function jhLessonView(j){
     <div class="row">${c.choices.map((v,i)=>jhSwitch(v,'answer',i,a?.[1]===i)).join('')}</div>
     ${a?`<div role="status" class="jh-hint"><b>${a[1]===c.correct?'核对通过':'再想一步'}</b>　${c.why}<br>首答　${c.choices[a[0]]}　·　当前　${c.choices[a[1]]}</div>`:''}
     <h3>换图验证 · ${ex.asset}/USDT</h3><p>${ex.question}</p>
-    <div class="jh-walk">${historyChart(histSeries(ex.asset,ex.end,25))}</div>
+    <div class="jh-walk">${jhChart(histSeries(ex.asset,ex.end,25))}</div>
     ${jhText('note','独立作业　'+c.task,j.notes[k],'先写换图题的依据，再写自己的推演。保留价格、时间和失效标准。')}
     <details class="jh-answer"><summary>核对换图题与作业要求</summary><p>${ex.answer}</p>
     <p>核对三项内容。每个数字能否在图表中找到？能否说明何时才确认？如果采用另一种解释，哪条记录可以帮助取舍？书面推演可复制给教练逐项批改。</p></details>
@@ -61,7 +62,7 @@ function jhWalk(k){
       {label:'C',index:19,price:2631.45,low:2631.45,high:2643.40,tone:'lower'}
     ];
     const spec=histSeries('ETH',end,end-goal+25,{levels,highlight:end-goal+24,swings});
-    return `<div data-jh-stage="${i}" ${phase===i?'':'hidden'}>${historyChart(spec)}<p class="jh-hint">${notes[i]}</p></div>`;
+    return `<div data-jh-stage="${i}" ${phase===i?'':'hidden'}>${jhChart(spec)}<p class="jh-hint">${notes[i]}</p></div>`;
   }).join('');
   const ag=histTotal(marketData.ETH.slice(goal-6,goal-2));
   return `<div class="jh-walk"><div class="spread"><b>ETH/USDT · 2024-09-23</b><small>示例回看 · 按 UTC 开始时刻</small></div>

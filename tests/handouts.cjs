@@ -10,6 +10,8 @@ const printed=['零基础入门.md','AGENTS.md','江河专项.md','references/ji
 const routes=new Set(['','home',...Array.from({length:12},(_,i)=>'primer/'+(i+1)),'screen','start','library','course','book','log','chart','library/plan','library/recent','library/categories','library/all','seminar/volume','seminar/price','seminar/markets',...[1,2,3,4,5].map(n=>'workshop/'+n),
   ...categories.flatMap(c=>['field/'+c.id+'/1','field/'+c.id+'/2','sample/'+c.id]),
   ...basics.map((b,i)=>'start/'+(i+1)),...allIds.map(id=>'topic/'+id),...categories.map(c=>'category/'+c.id),...[...labels].map(c=>'chart/'+c)]);
+printed.push('条件论.md');
+for(let i=1;i<=4;i++)routes.add('jianghe/conditions/'+i);
 for(let i=1;i<=12;i++){routes.add('jianghe/'+i);routes.add('jianghe/blind/'+i)}
 for(let i=1;i<=6;i++)routes.add('jianghe/sample/'+i);
 for(const id of Object.keys(require('../tools/jianghe-sources.cjs').docs))routes.add('jianghe/cards/'+id);

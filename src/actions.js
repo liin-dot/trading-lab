@@ -1,6 +1,7 @@
 document.addEventListener('input',e=>{
   const target=e.target,{bind,id,check}=target.dataset;
   if(target.dataset.prNote){s.primer.notes[target.dataset.prNote]=target.value;save();return}
+  if(target.dataset.cn)return cnInput(target);
   if(target.dataset.jh)return jhInput(target);
   if(target.hasAttribute('data-history-picker'))return pointHistory(target.closest('.history-figure'),Number(target.value));
   if(target.hasAttribute('data-case-field')||target.hasAttribute('data-case-check')||target.hasAttribute('data-field-topic')||target.hasAttribute('data-field-note'))return fieldInput(target);
@@ -37,6 +38,7 @@ document.addEventListener('click',e=>{
   if(!control)return;
   const {cmd,x}=control.dataset,n=Number(x),item=activeItem(),i=item?.key,w=s.week;
   if(cmd.startsWith('primer-'))return primerAction(cmd,x,control);
+  if(cmd.startsWith('cn-'))return cnAction(cmd.slice(3),x,control);
   if(cmd.startsWith('jh-'))return jhAction(cmd.slice(3),x,control);
   if(cmd.startsWith('lesson-'))return workshopAction(cmd,x,n,control);
   if(cmd.startsWith('basic-'))return basicAction(cmd,n,x);
@@ -128,7 +130,8 @@ document.addEventListener('click',e=>{
     case 'copybook':return copy(coach+bookText());
     case 'copyver':return copy(coach+bookText(s.history[n]));
     case 'copylog':return copy(coach+logText(s.log[n]));
-    case 'files':byId('file-summary').textContent='入门自测 '+primerCount()+' / '+primerLessons.length+'　·　基础自测 '+learnedCount()+' / '+basics.length;byId('files').showModal();return;
+    case 'files':byId('file-summary').textContent='入门自测 '+primerCount()+' / '+primerLessons.length+'　·　基础自测 '+learnedCount()+' / '+basics.length+
+      (s.jh.mode==='conditions'||Object.keys(s.jh.conditions.drills).length||Object.keys(s.jh.conditions.answers).length?'　·　条件论 '+cnProgress(s.jh.conditions):'');byId('files').showModal();return;
     case 'backup':return download('json',JSON.stringify(s,null,2));
     case 'report':return download('md',report());
     case 'import':byId('file').click();return;

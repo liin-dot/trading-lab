@@ -71,7 +71,7 @@ function jhParagraph(body){
 function jhDocs(j){
   const doc=jhSource.docs[j.card],isCard=doc.file.startsWith('capabilities/'),license=j.card==='LICENSE';
   const sections=doc.body.split(/(?=^## )/m);
-  const related=jhLessons.map((l,i)=>l.refs.includes(j.card)?jhBtn('第 '+(i+1)+' 章 · '+l.title,'lesson',i):'').join('');
+  const related=(cnRefs.includes(j.card)?cnLink('条件论 · 四类条件',0):'')+jhLessons.map((l,i)=>l.refs.includes(j.card)?jhBtn('第 '+(i+1)+' 章 · '+l.title,'lesson',i):'').join('');
   return `<div class="jh-split"><div class="jh-docs-index">
     <label>知识库 · 52 篇专题及附录<input type="search" data-jh="find" maxlength="60" placeholder="查标题或正文，例如二推不破" value="${esc(jhFind)}"></label>
     <div id="jh-files">${jhSearchList(j.card)}</div></div>

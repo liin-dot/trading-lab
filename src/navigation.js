@@ -21,6 +21,7 @@ function recordView(push=false){
   const {theme,variant,mode,symbol,horizon,thin}=s.field;
   const state={labView:true,view:page,primerIndex:s.primer.at,jhView:jhCoordinates(s.jh),workshopStep:s.workshop.step,basicIndex:s.start.at,studyView:{theme,variant,mode,symbol,horizon,thin},browse:{...s.library.browse},returnToStudy:s.library.returnToStudy,
     current:s.library.current,week:s.week,tab:s.tab,caseId:s.caseId,four,scroll:window.scrollY};
+  if(page==='jianghe'&&s.jh.mode==='conditions')state.conditions=cnView(s.jh.conditions);
   try{
     if(push&&location.hash!==viewHash())history.pushState(state,'',viewHash());
     else history.replaceState(state,'',viewHash());
@@ -37,8 +38,10 @@ function useLocation(state){
       const {view,week,tab,caseId,four:priorFour,current,browse,returnToStudy,studyView}=state;
       if(view==='jianghe'){
         const nav={...jhDefault(),...state.jhView};
+        if(nav.mode==='conditions')nav.conditions={...cnDefault(),...state.conditions};
         jhValidate(nav);
         Object.assign(s.jh,jhCoordinates(nav));
+        if(nav.mode==='conditions')Object.assign(s.jh.conditions,cnView(nav.conditions));
         jhPoint=0;
       }
       if(['field','sample','seminar'].includes(view)){

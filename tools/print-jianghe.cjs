@@ -14,7 +14,9 @@ module.exports=function printJianghe(v,{docs,rev}){
 
 [固定版本 ${rev.slice(0,7)}](https://github.com/caszas/trader-jianghe-trading-system/tree/${rev}) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) · [资料及改编说明](references/jianghe/NOTICE.md) · [行情来源](行情来源.md)
 
-[开始互动课](index.html#jianghe/1) · [选一道独立盲练](#blind) · [查看六种检验](#sample) · [在知识库查原文](index.html#jianghe/cards/overview)
+[开始互动课](index.html#jianghe/1) · [条件论](条件论.md) · [选一道独立盲练](#blind) · [查看六种检验](#sample) · [在知识库查原文](index.html#jianghe/cards/overview)
+
+想把观察写成系统，可以直接进入[条件论 · 分清四类条件](index.html#jianghe/conditions/1)。先判断何时等待、触发或撤销，再用[固定样本对照](index.html#jianghe/conditions/3)检验加分项。讲义中的十二章、结构题号与这组独立练习分别记录。
 
 先读一个有时限的问题，再换一张图验证自己的方法。课本里的 R 段是整理者转写的发言，I、A1、A2、E、B 包括方法解读、应用、执行和边界。本讲义的固定分段、数值门槛和费用假设由本项目编写。所有练习仅作纸面模拟。
 

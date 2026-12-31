@@ -1,11 +1,11 @@
 const jhCases=[['ETH',1077],['BTC',609],['ETH',8189],['BTC',4588],['ETH',7743],['BTC',2075],['ETH',3709],['BTC',8191],['ETH',2526],['BTC',2319],['ETH',1387],['BTC',2964]];
-const jhModes=['lesson','blind','sample','cards'];
+const jhModes=['lesson','conditions','blind','sample','cards'];
 const jhKinds=['收盘超过 B','仅盘中超过 B','高点未越过 B'];
 const jhCalls=['期末高于当前收盘','期末不高于当前收盘','保留判断'];
 const jhTests=['突破后的跟随','盘中冲高与收回','回踩与收复','低点抬高的 N 字候选','回撤深浅与再起','上破后再试'];
 function jhDefault(){
   return {mode:'lesson',lesson:0,blind:0,card:'n-structure',answers:{},notes:{},records:{},asset:'ETH',test:0,horizon:4,thin:true,
-    calc:['1000','100','96','20','0.10'],memos:{}};
+    calc:['1000','100','96','20','0.10'],memos:{},conditions:cnDefault()};
 }
 function jhBlank(){return {pts:[null,null,null],kind:-1,call:-1,basis:'',cancel:'',plan:'',at:'',shown:0,review:'',steps:['','','','']}}
 function jhReady(r){return r.pts.every(Number.isInteger)&&r.pts[0]<r.pts[1]&&r.pts[1]<r.pts[2]&&r.kind>=0&&r.call>=0&&[r.basis,r.cancel,r.plan].every(t=>t.trim())}
@@ -25,12 +25,17 @@ function jhValidate(j){
      !['BTC','ETH'].includes(j.asset)||!int(j.test,jhTests.length)||![1,4,12].includes(j.horizon)||typeof j.thin!=='boolean'||!obj(j.memos)||
      !Object.entries(j.memos).every(([k,v])=>/^[0-5]-(BTC|ETH)-(1|4|12)-(0|1)$/.test(k)&&str(v))||
      !Array.isArray(j.calc)||j.calc.length!==5||!j.calc.every(x=>typeof x==='string'&&x.length<=24))throw Error('江河专项记录无效');
+  cnValidate(j.conditions);
 }
 function jhCoordinates({mode,lesson,blind,card,asset,test,horizon,thin}){return {mode,lesson,blind,card,asset,test,horizon,thin}}
-function jhHash(j){return '#jianghe/'+(j.mode==='lesson'?j.lesson+1:j.mode==='blind'?'blind/'+(j.blind+1):j.mode==='cards'?'cards/'+j.card:'sample/'+(j.test+1))}
+function jhHash(j){
+  if(j.mode==='conditions')return '#jianghe/conditions/'+(j.conditions.step+1);
+  return '#jianghe/'+(j.mode==='lesson'?j.lesson+1:j.mode==='blind'?'blind/'+(j.blind+1):j.mode==='cards'?'cards/'+j.card:'sample/'+(j.test+1));
+}
 function jhLocation(j,k,x){
   const idx=(v,list)=>Number.isInteger(+v)&&+v>0&&+v<=list.length?+v-1:0;
   if(k==='cards'){j.mode=k;if(Object.hasOwn(jhSource.docs,x))j.card=x}
+  else if(k==='conditions'){j.mode=k;j.conditions.step=idx(x,cnSteps)}
   else if(k==='sample'){j.mode=k;j.test=idx(x,jhTests)}
   else if(k==='blind'){j.mode=k;j.blind=idx(x,jhCases)}
   else {j.mode='lesson';j.lesson=idx(k,jhLessons)}

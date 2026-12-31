@@ -46,6 +46,7 @@ function historySource(spec){
   return inRange.map(src=>'<a href="'+src.url+'" target="_blank" rel="noreferrer">'+src.name+' ↗</a>').join(' · ');
 }
 function hValues(r){
+  if(r.length===4)return r.map(v=>hm(v));
   return [hm(r[0]),hm(r[1]),hm(r[2]),hm(r[3]),hm(r[4],5),hm(r[5]),hm(r[6],0),hm(r[7],5),hm(r[5]/r[4])];
 }
 function histReadout(spec,k){
@@ -61,12 +62,17 @@ function histReadout(spec,k){
 function histTable(spec){
   const {rows,ticker,start,step}=spec;
   const group=step/(spec.sourceStep||hourMs),base=spec.sourceStep===60000?'分钟':'小时';
+  const prices=spec.priceOnly;
   return `<details class="history-table"><summary>核对 ${rows.length} 根${group>1?'合成':'原始'}记录与数据来源</summary>
-    <p class="tiny">UTC 起始时间。所有价格和金额用 USDT，成交量和主动买量用 ${ticker}。均价为本时段成交额除以成交量。显示数值经过舍入，计算使用归档精度。${group>1?'每根由连续 '+group+' 根 1 '+base+'线合成。':''}</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="历史成交记录，可横向滚动">
-    <table><thead><tr>${['开盘时间','开','高','低','收','成交量','成交额','笔数','主动买量','均价'].map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead>
+    <p class="tiny">UTC 起始时间。${prices?'每列是已结束 K 线的价格，单位 USDT。':'所有价格和金额用 USDT，成交量和主动买量用 '+ticker+'。均价为本时段成交额除以成交量。显示数值经过舍入，计算使用归档精度。'}${group>1?'每根由连续 '+group+' 根 1 '+base+'线合成。':''}</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="历史记录，可横向滚动">
+    <table><thead><tr>${['开盘时间','开','高','低','收',...(prices?[]:['成交量','成交额','笔数','主动买量','均价'])].map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead>
     <tbody>${rows.map((r,i)=>'<tr><th scope="row">'+hDate(start+step*i).slice(5)+'</th>'+hValues(r).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
     <p class="tiny">Binance 现货历史归档　${historySource(spec)}<br>只展示已到截止时刻的数据。盘口、排队顺序与个人成交不在记录内。</p></details>`;
+}
+// The price-action classroom has no volume series, even in the table or picker payload.
+function jhChart(spec){
+  return historyChart({...spec,priceOnly:true,hideVolume:true,simplify:true,lines:[],rows:spec.rows.map(r=>r.slice(0,4))});
 }
 // Static SVG geometry, live HTML labels. Text stays legible on a narrow viewport.
 function historyChart(spec){
@@ -75,12 +81,12 @@ function historyChart(spec){
   const prices=rows.flatMap(r=>closeOnly?[r[3]]:r.slice(1,3)).concat((spec.segments||[]).flat().map(pt=>pt[1]),levels.map(x=>x[1]),lines.flatMap(x=>x[1]).filter(Number.isFinite));
   const high=Math.max(...prices),low=Math.min(...prices),margin=(high-low||1)*.12;
   const y=v=>12+206*(high+margin-v)/(high-low+2*margin);
-  const maxVol=histMax(rows,4);
+  const maxVol=spec.hideVolume?0:histMax(rows,4);
   const bands=[high,(high+low)/2,low];
   const grid=bands.map(v=>'<path class="hc-guide" d="M0 '+y(v)+'H900"/>').join('');
   const shade=Number.isInteger(cut)?'<rect x="'+Math.max(0,dx*cut)+'" width="'+dx*(N-cut)+'" height="295" class="hc-added"/>':'';
   const marks=rows.map(([o,h,l,c,v],i)=>{
-    const x=X(i),w=Math.max(3,Math.min(38,dx*.57)),vol=48*v/maxVol;
+    const x=X(i),w=Math.max(3,Math.min(38,dx*.57)),vol=maxVol?48*v/maxVol:0;
     const candle=closeOnly?'':`<path d="M${x} ${y(h)}V${y(l)}"/><rect x="${x-w/2}" y="${y(Math.max(o,c))}" width="${w}" height="${Math.max(1.2,Math.abs(y(o)-y(c)))}" class="hc-body"/>`;
     const bar=spec.hideVolume?'':`<rect x="${x-w/2}" y="${291-vol}" width="${w}" height="${vol}" class="hc-vol"/>`;
     return `<g class="${o<c?'hc-up':o>c?'hc-down':'hc-even'}">${bar}${candle}</g>`;

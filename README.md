@@ -1,6 +1,6 @@
 # 看盘练习室 · 从认识交易到独立读图
 
-**[开始第一课 · 交易到底在买卖什么？](index.html#primer/1)**
+**[开始第一课 · 交易到底在买卖什么？](index.html#primer/1)**　·　[选修条件论 · 看涨之后还要等什么？](index.html#jianghe/conditions/1)
 
 用 1,000 元买黄金、买股票、买基金，花的钱一样，买到的东西有什么不同？先在第一课切换品种，比一比单价、数量和金额。接下来会练习算盈亏、读 K 线和核对自己的判断。
 
@@ -30,6 +30,7 @@
 | 当前问题 | 从这里进入 | 提交什么能看出是否理解 |
 |---|---|---|
 | 江河怎么画进攻位和防守位 | [第 5 章 · ETH 两次冲高](index.html#jianghe/5) · [独立标注](index.html#jianghe/blind/1) | 画出 A、B、C，注明确认时刻和放弃条件 |
+| 条件多一项，模拟结果就会改善吗 | [条件论 · 分组检验](index.html#jianghe/conditions/3) | 区分必要和加分条件，在同一批记录中核对分母、平均净 R 和回撤 |
 | 技术分析能解决什么 | [第 1 课 · 一次收盘突破](index.html#start/1) | 一条可复查的事实、一条会被新价格否定的判断 |
 | 怎么从成交读出价格与数量 | [第 2 课 · 盘口](index.html#start/2) · [模拟逐笔成交](index.html#screen) | 说明最新价、中间价和自己能成交多少有何区别 |
 | 一根 K 线能看出多少 | [第 6 课 · 合成 K 线](index.html#start/6) · [第 7 课 · 长下影](index.html#start/7) | 用分钟记录复原小时柱，列出仍无法得知的过程 |
@@ -48,6 +49,15 @@
 - [样本检验](index.html#jianghe/sample/1)对照六种简化条件，比较两种市场、三个期限、两种间隔，允许导出逐行 CSV。第一项先对盘中越高取间隔，再筛收盘突破。固定时段取点、间隔和比率均为本项目的教学约定。分母和观察期见[检验说明](江河专项.md#sample)。
 - [知识库](index.html#jianghe/cards/n-structure)可以离线查阅 52 篇专题、总览、速查、术语和索引。原作交易员江河，整理 Trader_TX，采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。本地版为非官方教学改编，仅供非商业学习。详见[固定版本、许可和修改说明](references/jianghe/NOTICE.md)。
 - 将本目录作为项目打开，可用[项目内教练技能](.agents/skills/jianghe-coach/SKILL.md)，例如“用 $jianghe-coach 批改我第 5 章的作业，先看标注再看执行”。“复制给教练”只复制文字，需要自己贴到对话中。未设置全局技能或联网更新。
+
+### 条件论 · 裸 K 选修
+
+在「全部课程」里选「条件论」，或在江河专项切换到「条件论」。读图只看时间和开盘、最高、最低、收盘四个价格。原有十二章、结构盲练和六种样本检验分别保留。也可阅读[独立讲义和 ETH 配图](条件论.md)。
+
+1. [分清条件](index.html#jianghe/conditions/1)。先讨论战略、战术和管理，再区分必要、触发、加分、否决。用同一组数字改变一个条件，再跟随 2 月 9 日的 ETH 小时线做分步示范。五道自测保留首答与订正。
+2. [逐根判断](index.html#jianghe/conditions/2)。五段独立行情只给突破、回踩和已经揭晓的小时。每次写下处理与理由，再核对。题末可补记复盘。
+3. [检验加分项](index.html#jianghe/conditions/3)。2024 年 BTC/USDT、ETH/USDT 现货各 23 笔纸面记录。切换品种和条件，比较两组，再逐笔揭晓，或导出包含该品种全部记录的 CSV。分组统计是回顾性描述，不能据此预测收益。
+4. [写我的规则](index.html#jianghe/conditions/4)。七项草稿自动保存，独立版本保留原文与日期。可在「学习记录」导出报告和 JSON。书面推演由学员或教练另行检查。
 
 ### 交易基础
 
@@ -85,7 +95,7 @@
 
 研讨课的直接链接从 BTC、后续 4 小时、全部合格时点开始。在样本对照页面切换到研讨课时沿用已选的条件。可以点「引用当前数据」把口径和次数附到原笔记末尾，或「导出分层明细 CSV」逐条复算。纸面讲解见[研讨课附录](历史研判.md#seminar)。各层采用合并记录的比例作权重，[直接标准化的方法说明](https://www.stata.com/manuals/svydirectstandardization.pdf)可用于复核。该比较没有排除其他差异，不能从调整前后之差推断因果。
 
-**[查阅 143 个术语](交易小词典.md)**　也可在课内点「查词」。找不到专有名词时还会匹配相关技术课。
+**[查阅 149 个术语](交易小词典.md)**　也可在课内点「查词」。找不到专有名词时还会匹配相关技术课。
 
 ## 挑选想学的内容
 
@@ -164,10 +174,11 @@
 - 基础案例在 `basics*.js`、`solutions.js`、`field-examples.js`。综合实训在 `workshop.js`，模拟屏幕在 `screen.js`，图表共用 `history.js`。
 - 研判定义、样本检验和案例讲评在 `field-studies.js`、`field-answers.js`，批改示范在 `marking.js`，计算提示和中途记录在 `diagnosis.js`。原判、样本对照与分层研讨分别在 `field.js`、`comparison.js` 和 `seminar.js`。讲义生成器为 `tools/print-history.cjs`。
 - 江河课文、取点、盲练、检验与资料页在 `src/jianghe*.js`。构建时由 `tools/jianghe-sources.cjs` 核对资料摘要，`tools/print-jianghe.cjs` 生成纸面讲义。`node tools/jianghe-coach.cjs blind 1` 可在终端读取首题已知的 21 根，其他用法见教练技能。
+- 条件论在 `src/conditions*.js` 和 `src/conditions.css`。`tools/print-conditions.cjs` 根据同一份记录生成讲义与 SVG。`node tools/jianghe-coach.cjs condition 1` 显示第一题回踩收完时的证据，加末位参数 `1` 可揭开一根。提交后用 `condition-mark 1 1` 核对。分组复算示例为 `node tools/jianghe-coach.cjs condition-study ETH 3`。
 - 技术课的历史配图、标注和指标计算在 `src/real-studies.js`。取点与规则仅为本课约定，未向图表提供截止时间后的价格。
 - 专题课关联和术语在 `catalog.js`、`introductions.js` 和 `words.js`。保持已有课号与旧备份键稳定。
 
-以下各项从项目根目录运行。前六组检查只需 Node。浏览器回归使用 playwright-core 和 Chrome，测试在临时浏览器配置中进行。指定环境变量 `BROWSER_CHANNEL=msedge` 可使用 Edge。playwright-core 安装在其他目录时，将模块绝对路径作为测试文件后的第一个参数，截图目录可作第二个参数。
+以下各项从项目根目录运行。前七组检查只需 Node。浏览器回归使用 playwright-core 和 Chrome，测试在临时浏览器配置中进行。指定环境变量 `BROWSER_CHANNEL=msedge` 可使用 Edge。playwright-core 安装在其他目录时，将模块绝对路径作为测试文件后的第一个参数，截图目录可作第二个参数。
 
 ```sh
 node tests/primer.cjs
@@ -176,6 +187,8 @@ node tests/foundation.cjs
 node tests/history.cjs
 node tests/handouts.cjs
 node tests/jianghe.cjs
+node tests/conditions.cjs
+node tests/conditions-ui.cjs
 node tests/primer-ui.cjs
 node tests/jianghe-ui.cjs
 node tests/beginners.cjs
@@ -184,4 +197,4 @@ node tests/library.cjs
 node tests/smoke.cjs
 ```
 
-运行 `pwsh -File package.ps1` 会重建课程、运行静态核对，按文件清单生成 `看盘练习室-从零入门版.zip`。个人进度、导出记录、下载缓存和测试截图不会进入压缩包。解压后双击 `index.html` 即可学习。如果只需要互动版，可以单独保存这个 HTML 文件。
+运行 `pwsh -File package.ps1` 会重建课程、运行静态核对，按文件清单生成 `看盘练习室-条件论版.zip`。个人进度、导出记录、下载缓存和测试截图不会进入压缩包。解压后双击 `index.html` 即可学习。如果只需要互动版，可以单独保存这个 HTML 文件。
